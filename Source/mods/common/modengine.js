@@ -120,31 +120,32 @@ const ModEngine = function(logger, character) {
         let filteredAttributes = allAttributes.reduce(
             (accumulator, currentValue) => {
                 let match = currentValue.get("name").match(/^repeating_([-\w]+)_([-\w]+)_([\w_]+)$/);
-                if (match) {
-                    let section = match[1];
-                    if (!sections.includes(section)) {
-                        return accumulator;
-                    }
-
-                    let id = match[2];
-                    let attributeName = match[3];
-                    let value = currentValue.get("current");
-                    let max = currentValue.get("max");
-                    if (!accumulator[id]) {
-                        accumulator[id] = {
-                            id: id,
-                            fullId: `repeating_${section}_${id}`,
-                            _vars: []
-                        };
-                    }
-                    accumulator[id][attributeName] = value;
-                    if (max) {
-                        accumulator[id][`${attributeName}_max`] = max;
-                    }
-                    accumulator[id]._vars.push(currentValue);
-                } else {
+                if (!match) {
                     return accumulator;
                 }
+
+                let section = match[1];
+                if (!sections.includes(section)) {
+                    return accumulator;
+                }
+
+                let id = match[2];
+                let attributeName = match[3];
+                let value = currentValue.get("current");
+                let max = currentValue.get("max");
+                if (!accumulator[id]) {
+                    accumulator[id] = {
+                        id: id,
+                        fullId: `repeating_${section}_${id}`,
+                        _vars: []
+                    };
+                }
+                accumulator[id][attributeName] = value;
+                if (max) {
+                    accumulator[id][`${attributeName}_max`] = max;
+                }
+                accumulator[id]._vars.push(currentValue);
+                return accumulator;
             },
             { }
         );

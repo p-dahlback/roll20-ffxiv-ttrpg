@@ -5,7 +5,11 @@ const engine = {};
 const performAbility = {}; const effectData = {}; const removeEffects = {};
 /*build:end*/
 
-const Rest = function() {
+const Rest = function(customEngine, customRemove, customPerform) {
+    this.customEngine = customEngine;
+    this.customRemove = customRemove;
+    this.customPerform = customPerform;
+
     this.attributeList = [
         "hitPoints_max",
         "magicPoints_max",
@@ -15,40 +19,69 @@ const Rest = function() {
         "resourceValue_max", "resourceReset"
     ];
 
+    this.engine = function() {
+        return this.customEngine ?? engine;
+    };
+
+    this.removeEffects = function() {
+        return this.customRemove ?? removeEffects;
+    };
+
+    this.performAbility = function() {
+        return this.customPerform ?? performAbility;
+    };
+
+    this.restByType = function(type) {
+        switch (type) {
+            case "rest":
+                this.rest();
+                break;
+            case "phase":
+                this.phase();
+                break;
+            case "end":
+                this.end();
+                break;
+            default:
+                this.engine().loge(`Unrecognized rest type ${type}`);
+                break;
+        }
+    };
+
     this.rest = function() {
-        engine.logd("Initiating rest");
+        this.engine().logd("Initiating rest");
         this.reset(this.attributeList, ["end", "permanent"], "rest");
     };
 
     this.phase = function() {
-        engine.logd("Initiating phase reset");
+        this.engine().logd("Initiating phase reset");
         // Keep all effects except those that expire on phase change
         let expiries = Object.keys(effectData.expiries).filter(name => name !== "phase");
         this.reset(this.phaseAttributeList, expiries, "phase");
     };
 
     this.end = function() {
-        engine.logd("Initiating end of adventure reset");
+        this.engine().logd("Initiating end of adventure reset");
         this.reset(this.attributeList, ["permanent"], "end");
     };
 
     this.reset = function(attributes, exceptedEffectExpiries, resetType) {
-        engine.getAttrsAndEffects(attributes, (values, effects) => {
-            engine.logd("Removing effects");
+        this.engine().getAttrsAndEffects(attributes, (values, effects) => {
+            this.engine().logd("Removing effects");
             for (let effect of effects.effects) {
                 if (exceptedEffectExpiries.includes(effect.expiry)) {
                     continue;
                 }
-                removeEffects.remove(effect);
+                this.removeEffects().remove(effect);
             }
             this.resetAttributes(attributes, values, resetType);
         });
 
-        performAbility.resetAllUses();
+        this.performAbility().resetAllUses();
     };
 
     this.resetAttributes = function(attributes, values, resetType) {
-        engine.logd("Resetting HP/MP");
+        this.engine().logd("Resetting HP/MP");
         var newAttributes = {};
         for (let attribute of attributes) {
             if (!attribute.includes("_max")) {
@@ -62,7 +95,7 @@ const Rest = function() {
                 }
                 newAttributes.resourceValue = values.resourceReset === "full" ? values.resourceValue_max : 0;
             } else {
-                log("Setting " + baseAttribute + " to " + attribute + ": " + values[attribute]);
+                this.engine().logd("Setting " + baseAttribute + " to " + attribute + ": " + values[attribute]);
                 newAttributes[baseAttribute] = values[attribute];
             }
         }
@@ -73,7 +106,7 @@ const Rest = function() {
             newAttributes.resource2Value = 0;
         }
 
-        setAttrs(newAttributes);
+        this.engine().set(newAttributes);
     };
 };
 

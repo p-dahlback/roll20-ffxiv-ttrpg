@@ -3,7 +3,7 @@
 /*eslint no-unused-vars: "error"*/
 const unpackAttribute = {}; const setAttribute = {}; const ModEngine = {}; const TokenEngine = {};
 const effectUtilities = {}; const effectData = {};
-const RemoveEffects = {}; const AddEffects = {}; const EffectState = {};
+const RemoveEffects = {}; const PerformAbility = {}; const Rest = {}; const AddEffects = {}; const EffectState = {};
 /*build:end*/
 
 const AddEffectResolver = function(logger) {
@@ -33,7 +33,9 @@ const AddEffectResolver = function(logger) {
                 }
 
                 let removalHandler = new RemoveEffects(engine);
-                let addHandler = new AddEffects(engine, removalHandler);
+                let performAbilityHandler = new PerformAbility(engine);
+                let restHandler = new Rest(engine, removalHandler, performAbilityHandler);
+                let addHandler = new AddEffects(engine, removalHandler, restHandler);
                 engine.getAttrsAndEffects(["hitPoints", "barrierPoints"], (values, effects) => {
                     let state = new EffectState(
                         values.hitPoints, 

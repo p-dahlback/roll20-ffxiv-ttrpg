@@ -1,6 +1,6 @@
 /*build:remove*/
 /*eslint no-unused-vars: "error"*/
-class AddEffects {}; class RemoveEffects {}; class EffectState {}; const unpackNaN = {};
+class AddEffects {}; class RemoveEffects {}; class PerformAbility {}; class Rest {}; class EffectState {}; const unpackNaN = {};
 /*build:end*/
 
 const EffectResolverState = function(hitPoints, hitPoints_max, barrierPoints, magicPoints, existingEffects, expiries) {
@@ -22,9 +22,10 @@ const EffectResolverState = function(hitPoints, hitPoints_max, barrierPoints, ma
     };
 };
 
-const EffectResolver = function(engine, removeEffects, engineFactory) {
+const EffectResolver = function(engine, removeEffects, rest, engineFactory) {
     this.engine = engine;
     this.removeEffects = removeEffects;
+    this.rest = rest;
     this.engineFactory = engineFactory;
 
     this.resolve = function(expiries, shouldUpdateExpiries, completion) {
@@ -70,7 +71,8 @@ const EffectResolver = function(engine, removeEffects, engineFactory) {
         this.engine.logd("Slating effect for removal: " + effect.adjustedName);
         var summary = `Expired <b>${effect.data.name}</b>`;
         if (effect.data.maskedType === "gem" && effect.adjustedName !== "carbuncle") {
-            summary += this.addBaseCarbuncleEffect(state.effectState(), this.engine, this.removeEffects);
+            let addEffects = new AddEffects(this.engine, this.removeEffects, this.rest);
+            summary += this.addBaseCarbuncleEffect(state.effectState(), addEffects);
         }
         this.removeEffects.remove(effect);
         summary += this.removeLinkedEffectIfNeeded(effect);
@@ -101,20 +103,22 @@ const EffectResolver = function(engine, removeEffects, engineFactory) {
 
         let engine = this.engineFactory(effect.linkedType, targetToken, targetCharacter);
         let removeEffects = new RemoveEffects(engine);
+        let performAbility = new PerformAbility(engine);
+        let rest = new Rest(engine, removeEffects, performAbility);
+        let addEffects = new AddEffects(engine, removeEffects, rest);
         engine.getEffect(effect.linkedEffectId, effect => {
             if (!effect) {
                 return;
             }
             removeEffects.remove(effect);
             if (effect.data.maskedType === "gem") {
-                this.addBaseCarbuncleEffect(null, engine, removeEffects);
+                this.addBaseCarbuncleEffect(null, addEffects);
             }
         });
         return `, expired linked effect <b>${effect.linkedEffectName}</b> on <b>${name}</b>`;
     };
 
-    this.addBaseCarbuncleEffect = function(state, engine, removeEffects) {
-        let addEffects = new AddEffects(engine, removeEffects);
+    this.addBaseCarbuncleEffect = function(state, addEffects) {
         addEffects.addBySpecificationString(state, ["Carbuncle(1)"]);
         return `, activated <b>Carbuncle</b>`;
     };

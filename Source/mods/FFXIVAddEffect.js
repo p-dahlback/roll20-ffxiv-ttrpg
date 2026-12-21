@@ -5,18 +5,21 @@
 
 */
 
-/*build:remove*/
-/*build:import ../common/utilities.js*/
-/*build:import ../common/effects.js*/
-/*build:import ../common/effectUtilities.js*/
-/*build:import common/modengine.js*/
-/*build:import common/effectcache.js*/
-/*build:import common/tokenengine.js*/
-/*build:import common/modutilities.js*/
-/*build:import ../common/addEffects.js*/
-/*build:import ../common/removeEffects.js*/
-/*build:import addeffect/addEffectParser.js*/
-/*build:import addeffect/addEffectResolver.js*/
+/* build:remove*/
+/* build:import ../common/utilities.js*/
+/* build:import ../common/effects.js*/
+/* build:import ../common/effectUtilities.js*/
+/* build:import common/modengine.js*/
+/* build:import common/effectcache.js*/
+/* build:import common/tokenengine.js*/
+/* build:import common/modutilities.js*/
+/* build:import ../common/abilitySections.js */
+/* build:import ../common/performAbility.js */
+/* build:import ../common/rest.js*/
+/* build:import ../common/addEffects.js*/
+/* build:import ../common/removeEffects.js*/
+/* build:import addeffect/addEffectParser.js*/
+/* build:import addeffect/addEffectResolver.js*/
 const FFXIVAddEffectImports = {};
 /*build:end*/
 

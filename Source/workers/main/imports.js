@@ -6,5 +6,8 @@
 /* build:import common/workerengine.js */
 /* build:import common/abilitySections.js */
 /* build:import common/threadlessPromise.js */
+/* build:import ../common/abilitySections.js */
+/* build:import ../common/performAbility.js */
+/* build:import ../common/rest.js*/
 /* build:import ../common/addEffects.js */
 /* build:import ../common/removeEffects.js */

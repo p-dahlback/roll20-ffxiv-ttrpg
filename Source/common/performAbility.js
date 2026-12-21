@@ -11,10 +11,15 @@ const AbilityId = function(section, rowId) {
     this.rowId = rowId;
 };
 
-const PerformAbility = function() {
+const PerformAbility = function(customEngine) {
+    this.customEngine = customEngine;
+
+    this.engine = function() {
+        return this.customEngine ?? engine;
+    };
 
     this.resolveResources = function(damageRoll, abilityId, values, effects) {
-        engine.logd("Resolving resources");
+        this.engine().logd("Resolving resources");
         const abilityPath = abilityId ? `repeating_${abilityId.section}_${abilityId.rowId}` : "";
         const uses = abilityId ? values[`${abilityPath}_uses`] : 0;
         const usesMax = abilityId ? values[`${abilityPath}_uses_max`] : 0;
@@ -37,7 +42,7 @@ const PerformAbility = function() {
         // Spend cost
         let costResult = this.spendCostIfNeeded(damageRoll, state);
         if (!costResult.success) {
-            engine.logd("Failed to spend cost");
+            this.engine().logd("Failed to spend cost");
             return costResult.summary;
         }
         state = costResult.state;
@@ -45,7 +50,7 @@ const PerformAbility = function() {
         // Spend uses
         let usesResult = this.spendUsesIfNeeded(damageRoll, state);
         if (!usesResult.success) {
-            engine.logd("Failed to spend uses");
+            this.engine().logd("Failed to spend uses");
             return usesResult.summary;
         }
         state = usesResult.state;
@@ -90,7 +95,7 @@ const PerformAbility = function() {
                 summary: `Couldn't parse resource ${damageRoll.resource}`
             };
         }
-        engine.logd("Spending resources");
+        this.engine().logd("Spending resources");
         let previousValue = state[specification.attributeName];
         let result = this.spendResource(damageRoll.cost, specification, state);
         var modifiedState = result.state;
@@ -115,7 +120,7 @@ const PerformAbility = function() {
                 summary: ""
             };
         }
-        engine.logd("Spending uses");
+        this.engine().logd("Spending uses");
         let specification = {
             resourceType: "uses",
             attributeName: `${state.abilityPath}_uses`,
@@ -136,26 +141,21 @@ const PerformAbility = function() {
         };
     };
 
-    this.resetUses = function(section) {
-        engine.logd("Resetting uses for section " + section);
-        getSectionIDs(`repeating_${section}`, ids => {
-            let attributes = ids.flatMap(id => [`repeating_${section}_${id}_uses`, `repeating_${section}_${id}_uses_max`]);
-            getAttrs(attributes, values => {
-                var updatedAttributes = {};
-                for (let id of ids) {
-                    if (parseInt(values[`repeating_${section}_${id}_uses_max`]) > 0) {
-                        updatedAttributes[`repeating_${section}_${id}_uses`] = values[`repeating_${section}_${id}_uses_max`];
-                    }
+    this.resetUses = function(sections) {
+        this.engine().logd("Resetting uses for sections " + sections);
+        this.engine().getSectionValues(sections, ["uses", "uses_max"], items => {
+            var updatedAttributes = {};
+            for (let item of items) {
+                if (parseInt(item["uses_max"]) > 0) {
+                    updatedAttributes[`${item.fullId}_uses`] = item["uses_max"];
                 }
-                setAttrs(updatedAttributes);
-            });
+            }
+            this.engine().set(updatedAttributes);
         });
     };
 
     this.resetAllUses = function() {
-        for (let section of abilitySections) {
-            this.resetUses(section);
-        }
+        this.resetUses(abilitySections);
     };
     //#endregion
 
@@ -175,7 +175,7 @@ const PerformAbility = function() {
         for (let i = 0; i < restoreValues.length; i++) {
             var parts = restoreValues[i].trim().split(" ");
             if (parts.length < 2) {
-                engine.logi("Invalid restore declaration " + restoreValues[i]);
+                this.engine().logi("Invalid restore declaration " + restoreValues[i]);
                 continue;
             }
             if (parts.length > 2) {
@@ -198,7 +198,7 @@ const PerformAbility = function() {
     this.restore = function(value, resource, state) {
         let specification = this.resourceSpecification(resource, state);
         if (!specification) {
-            engine.logi("Unrecognized restore type " + resource);
+            this.engine().logi("Unrecognized restore type " + resource);
             return {
                 success: false,
                 state: state,
@@ -207,7 +207,7 @@ const PerformAbility = function() {
         }
         var modifiedState = state;
 
-        engine.logi(`Restoring ${value} ${specification.attributeName}`);
+        this.engine().logi(`Restoring ${value} ${specification.attributeName}`);
         if (!state.isGeneric) {
             const max = state[specification.attributeNameMax];
             const sum = +value + +state[specification.attributeName];
@@ -215,8 +215,8 @@ const PerformAbility = function() {
             var attributes = {};
             attributes[specification.attributeName] = newValue;
             modifiedState[specification.attributeName] = newValue;
-            setAttrs(attributes);
-            engine.logd(`Restored ${specification.attributeName} to ${newValue}`);
+            this.engine().set(attributes);
+            this.engine().logd(`Restored ${specification.attributeName} to ${newValue}`);
         }
         return {
             success: true,
@@ -236,7 +236,7 @@ const PerformAbility = function() {
             // Clear the effect for this turn
             var attrs = {};
             attrs[`${effects.gemEffect.fullId}_value`] = "0";
-            setAttrs(attrs);
+            this.engine().set(attrs);
 
             let result = this.restore(1, "MP", state);
             if (result.success) {
@@ -289,10 +289,10 @@ const PerformAbility = function() {
                 var attributes = {};
                 attributes[specification.attributeName] = newValue;
                 modifiedState[specification.attributeName] = newValue;
-                setAttrs(attributes);
+                this.engine().set(attributes);
 
                 const resultString = `Spent ${cost} ${specification.resourceType} (${newValue}/${value_max})`;
-                engine.logd(resultString);
+                this.engine().logd(resultString);
                 return {
                     state: modifiedState,
                     success: true,
@@ -352,7 +352,7 @@ const PerformAbility = function() {
                 };
             }
         }
-        engine.logi("Don't recognize resource " + resourceType);
+        this.engine().logi("Don't recognize resource " + resourceType);
         return null;
     };
 
@@ -369,10 +369,10 @@ const PerformAbility = function() {
             return null;
         }
 
-        engine.logd("Clearing Mudra");
+        this.engine().logd("Clearing Mudra");
 
         //  Reset Mudra resource when rolling unrelated abilities on Ninja
-        setAttrs({
+        this.engine().set({
             resourceValue: 0
         });
         return "Cleared Mudra";

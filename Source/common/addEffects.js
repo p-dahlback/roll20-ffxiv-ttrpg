@@ -1,6 +1,6 @@
 /*build:remove*/
 /*eslint no-unused-vars: "error"*/
-const effectData = {}; const engine = {}; const effectUtilities = {}; const removeEffects = {}; const unpackNaN = {};
+const effectData = {}; const engine = {}; const effectUtilities = {}; const removeEffects = {}; const rest = {}; const unpackNaN = {};
 /*build:end*/
 
 const EffectState = function(hitPoints, hitPoints_max, barrierPoints, dice, existingEffects) {
@@ -15,9 +15,10 @@ const EffectState = function(hitPoints, hitPoints_max, barrierPoints, dice, exis
     });
 };
 
-const AddEffects = function(customEngine, customRemove) {
+const AddEffects = function(customEngine, customRemove, customRest) {
     this.customEngine = customEngine;
     this.customRemove = customRemove;
+    this.customRest = customRest;
 
     this.engine = function() {
         return this.customEngine ?? engine;
@@ -25,6 +26,10 @@ const AddEffects = function(customEngine, customRemove) {
 
     this.removeEffects = function() {
         return this.customRemove ?? removeEffects;
+    };
+
+    this.rest = function() {
+        return this.customRest ?? rest;
     };
 
     this.addBySpecificationString = function(state, effects) {
@@ -579,6 +584,13 @@ const AddEffects = function(customEngine, customRemove) {
                 let transcendentResult = this.addBySpecificationString(state, ["transcendent"]);
                 let weaknessResult = this.addBySpecificationString(state, [weakness]);
                 summaries.push(...[transcendentResult.summary, weaknessResult.summary]);
+                break;
+            }
+            case "phase":
+            case "rest": {
+                let restType = effect.adjustedName == "phase" ? "phase" : value.toLowerCase();
+                this.rest().restByType(restType);
+                summaries.push(`Reset resources: ${restType}`);
                 break;
             }
             case "restore": {

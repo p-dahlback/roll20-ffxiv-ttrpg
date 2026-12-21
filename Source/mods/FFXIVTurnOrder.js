@@ -24,18 +24,21 @@
     The API further supports expiring enhancements/enfeeblements on turn change, as well as configuration via chat.
 */
 
-/*build:remove*/
-/*build:import ../common/utilities.js*/
-/*build:import ../common/effects.js*/
-/*build:import ../common/effectUtilities.js*/
-/*build:import common/modengine.js*/
-/*build:import common/effectcache.js*/
-/*build:import common/tokenengine.js*/
-/*build:import common/modutilities.js*/
-/*build:import ../common/addEffects.js*/
-/*build:import ../common/removeEffects.js*/
-/*build:import turnorder/effectResolver.js*/
-/*build:import turnorder/resourceResolver.js*/
+/* build:remove*/
+/* build:import ../common/utilities.js*/
+/* build:import ../common/effects.js*/
+/* build:import ../common/effectUtilities.js*/
+/* build:import common/modengine.js*/
+/* build:import common/effectcache.js*/
+/* build:import common/tokenengine.js*/
+/* build:import common/modutilities.js*/
+/* build:import ../common/abilitySections.js */
+/* build:import ../common/performAbility.js */
+/* build:import ../common/rest.js*/
+/* build:import ../common/addEffects.js*/
+/* build:import ../common/removeEffects.js*/
+/* build:import turnorder/effectResolver.js*/
+/* build:import turnorder/resourceResolver.js*/
 const FFXIVTurnOrderImports = {};
 /*build:end*/
 
@@ -85,7 +88,9 @@ const FFXIVTurnOrder = (() => {
         };
         let engine = engineFactory(sheetType, token, character);
         let removeEffects = new imports.RemoveEffects(engine);
-        return new imports.EffectResolver(engine, removeEffects, engineFactory);
+        let performAbility = new imports.PerformAbility(engine);
+        let rest = new imports.Rest(engine, removeEffects, performAbility);
+        return new imports.EffectResolver(engine, removeEffects, rest, engineFactory);
     };
 
     const manageEffectsOnTurnChange = (turn, expiries, turnChange, shouldUpdateExpiries) => {
