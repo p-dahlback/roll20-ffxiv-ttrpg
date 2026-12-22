@@ -96,10 +96,11 @@
                     <input class="stat max" name="attr_magicPoints_max" type="number" min="0" value="5">
                 </div>
                 <div class="horizontal">
-                    <div class="resource-point ranges compressed">
+                    <input type="hidden" class="resourceSwitch" name="attr_resource" placeholder="placeholder" />
+                    <div class="resource-point ranges resource compressed">
                         <input type="hidden" class="bestialSwitch" name="attr_hasBestial" placeholder="placeholder" />
                         <input type="hidden" class="nadiSwitch" name="attr_hasNadi" placeholder="placeholder" />
-                        <span class="text header large" style="width: 1em">Chakra</span>
+                        <span class="text header large" style="width: 1em" name="attr_resource"></span>
                         <div class="radiocontainer">
                             <input class="radiobox transparent" type="checkbox" name="attr_resourceValue" value="0">
                             <input class="radiobox" type="checkbox" name="attr_resourceValue" value="1">
@@ -107,7 +108,7 @@
                             <input class="radiobox" type="checkbox" name="attr_resourceValue" value="3">
                         </div>
 
-                        <span class="text header large bestial" style="width: 1em">Beast</span>
+                        <span class="text header large bestial" style="width: 1em" name="attr_resource2"></span>
                         <div class="radiocontainer bestial">
                             <input class="radiobox transparent" type="checkbox" name="attr_resource2Value" value="0">
                             <input class="radiobox" type="checkbox" name="attr_resource2Value" value="1">
@@ -123,23 +124,24 @@
                     </div>
                     <div class="resource-point ranges fury compressed">
                         <input type="hidden" class="opoSwitch" name="attr_hasOpo" placeholder="placeholder" />
-                        <span class="text header large opo">Opo's Fury</span>
+                        <span class="text header large opo" name="attr_range1Name"></span>
                         <div class="radiocontainer opo">
                             <input class="radiobox transparent" type="checkbox" name="attr_range1" value="0">
                             <input class="radiobox" type="checkbox" name="attr_range1" value="1">
                         </div>
 
-                        <span class="text header large">Raptor's Fury</span>
+                        <span class="text header large" name="attr_range2Name"></span>
                         <div class="radiocontainer">
                             <input class="radiobox transparent" type="checkbox" name="attr_range2" value="0">
                             <input class="radiobox" type="checkbox" name="attr_range2" value="1">
                         </div>
                         
-                        <span class="text header large">Coeurl's Fury</span>
+                        <span class="text header large" name="attr_range3Name"></span>
                         <div class="radiocontainer">
+                            <input type="hidden" class="rangeSwitch" name="attr_range3_max" placeholder="placeholder" />
                             <input class="radiobox transparent" type="checkbox" name="attr_range3" value="0">
                             <input class="radiobox" type="checkbox" name="attr_range3" value="1">
-                            <input class="radiobox" type="checkbox" name="attr_range3" value="2">
+                            <input class="radiobox range2" type="checkbox" name="attr_range3" value="2">
                         </div>
                     </div>
                 </div>
@@ -629,7 +631,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -824,7 +826,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -1019,7 +1021,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -1228,7 +1230,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -1423,7 +1425,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -1618,7 +1620,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -1827,7 +1829,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -2022,7 +2024,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -2217,7 +2219,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -2425,7 +2427,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -2620,7 +2622,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -2815,7 +2817,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -3023,7 +3025,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -3218,7 +3220,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -3413,7 +3415,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -3621,7 +3623,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -3816,7 +3818,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -4011,7 +4013,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -4215,7 +4217,7 @@
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
                 <span class="mini-input adaptive--input__span" name="attr_cost"></span>
-                <input class="mini-input adaptive--input__input" type="number" name="attr_cost" placeholder="X" />
+                <input class="mini-input adaptive--input__input" type="text" name="attr_cost" placeholder="X" />
             </div>
             <div class="adaptive adaptive--input floatLeft">
                 <input type="hidden" class="overrideSwitch" name="attr_repeatingOverride" />
@@ -4497,7 +4499,9 @@
                 <option value="NIN">Ninja</option>
                 <!--
                 <option value="RPR">Reaper</option>
+                !-->
                 <option value="SAM">Samurai</option>
+                <!--
                 <option value="VIP">Viper</option>
                 !-->
                 <hr />
@@ -4510,8 +4514,8 @@
                 <option value="BLM">Black Mage</option>
                 <!--
                 <option value="PCT">Pictomancer</option>
-                <option value="RDM">Red Mage</option>
                 -->
+                <option value="RDM">Red Mage</option>
                 <option value="SMN">Summoner</option>
                 <!--
                 <hr />
@@ -4750,6 +4754,180 @@
 
 <script type="text/worker">
 
+// Build (version 1.0.0), generated file tabs
+
+const tabsImports = new (function() {
+    this.export = {};
+
+const workerName = "tabs"
+
+
+})();
+
+// Build: Source/workers/tabs.js
+
+
+// Tabs
+
+const buttonlist = ["character", "items", "abilities", "settings"];
+buttonlist.forEach(button => {
+    on(`clicked:${button}`, () => {
+        setAttrs({
+            sheetTab: button
+        });
+    });
+});
+
+// Initial setup
+on("sheet:opened", () => {
+    getAttrs([
+        "d20",
+        "advantage",
+        "mpRecovery",
+        "mpRecoveryBlock",
+        "resourceRecovery",
+        "resource2Recovery",
+        "resource",
+        "resource2"
+    ], values => {
+        setAttrs({
+            d20: values.d20 ?? "1d20",
+            advantage: values.advantage ?? 0,
+            mpRecovery: values.mpRecovery ?? 2,
+            mpRecoveryBlock: values.mpRecoveryBlock ?? "off",
+            resourceRecovery: values.resourceRecovery ?? 0,
+            resource2Recovery: values.resource2Recovery ?? 0,
+            resource: values.resource ?? "",
+            resource2: values.resource2 ?? "none"
+        });
+    });
+});
+
+</script>
+
+<script type="text/worker">
+
+// Build (version 1.0.0), generated file attributes
+
+const attributesImports = new (function() {
+    this.export = {};
+
+const workerName = "attributes"
+
+
+})();
+
+// Build: Source/workers/attributes.js
+
+
+// Advantage management
+
+function addAdvantage(change) {
+    getAttrs(["advantage"], values => {
+        const advantage = Math.min(Math.max(values.advantage + change, -3), 3);
+        let numberOfAdvantageDice = Math.abs(advantage);
+        let numberOfDice = 1 + numberOfAdvantageDice;
+        let keepMarker;
+        if (advantage == 0) {
+            keepMarker = "";
+        } else if (advantage > 0) {
+            keepMarker = "kh1";
+        } else {
+            keepMarker = "kl1";
+        }
+        setAttrs({
+            advantage: advantage,
+            d20: numberOfDice + "d20" + keepMarker
+        });
+    });
+}
+
+on("clicked:increaseAdvantage", () => {
+    addAdvantage(1);
+});
+
+on("clicked:decreaseAdvantage", () => {
+    addAdvantage(-1);
+});
+
+on("clicked:clearAdvantage", () => {
+    setAttrs({
+        advantage: 0,
+        d20: "1d20"
+    });
+});
+
+// HP Max
+on("change:hitPoints", () => {
+    getAttrs(["hitPoints", "hitPoints_max"], values => {
+        if (values.hitPoints > values.hitPoints_max) {
+            setAttrs({
+                hitPoints: values.hitPoints_max
+            });
+        }
+    });
+});
+
+// Barrier Max
+on("change:barrierPoints", (eventInfo) => {
+    log("Set barrier " + JSON.stringify(eventInfo));
+    getAttrs(["barrierPoints"], values => {
+        setAttrs({
+            barrierPoints_max: values.barrierPoints
+        });
+    });
+});
+
+// Resource Max
+on("change:resourceValue", () => {
+    getAttrs(["resourceValue", "resourceValue_max"], values => {
+        if (values.resourceValue > values.resourceValue_max) {
+            log("Reset resource");
+            setAttrs({
+                resourceValue: values.resourceValue_max
+            });
+        }
+    });
+});
+
+// Effective attributes
+on("change:str change:dex change:vit change:int change:mnd change:defense change:magicDefense change:vigilance change:speed", (eventInfo) => {
+    if (eventInfo.sourceType === "sheetworker") {
+        return;
+    }
+
+    log("Attribute changed: " + JSON.stringify(eventInfo));
+    let attribute = eventInfo.sourceAttribute;
+    let previousValue = parseInt(eventInfo.previousValue);
+    if (isNaN(previousValue)) {
+        previousValue = 0;
+    }
+    let newValue = parseInt(eventInfo.newValue);
+    if (isNaN(newValue)) {
+        newValue = 0;
+    }
+    let diff = newValue - previousValue;
+    getAttrs([`${attribute}`, `${attribute}Effective`], values => {
+        let existingValue = parseInt(values[`${attribute}Effective`]);
+        var newAttributes = {};
+        let rawValue = values[attribute];
+        let bottomValue = Math.min(rawValue, 0);
+        if (isNaN(existingValue)) {
+            newAttributes[`${attribute}Effective`] = newValue;
+            newAttributes[`${attribute}Display`] = Math.max(newValue, bottomValue);
+        } else {
+            let effectiveValue = existingValue + diff;
+            newAttributes[`${attribute}Effective`] = effectiveValue;
+            newAttributes[`${attribute}Display`] = Math.max(effectiveValue, bottomValue);
+        }
+        setAttrs(newAttributes);
+    });
+});
+
+</script>
+
+<script type="text/worker">
+
 // Build (version 1.0.0), generated file items
 
 const itemsImports = new (function() {
@@ -4858,44 +5036,6 @@ on("clicked:repeating_minions:select", eventInfo => {
 
 <script type="text/worker">
 
-// Build (version 1.0.0), generated file override
-
-const overrideImports = new (function() {
-    this.export = {};
-
-const workerName = "override"
-
-// Build (version 1.0.0): Source/workers/common/abilitySections.js
-
-
-
-
-})();
-
-// Build: Source/workers/override.js
-
-
-
-const imports = overrideImports.export;
-
-// Assign override state
-on('change:override', () => {
-    getAttrs(['override'], values => {
-        log("Changed override to " + values.override);
-        for (let section of imports.abilitySections) {
-            getSectionIDs(`repeating_${section}`, ids => {
-                const output = {};
-                ids.forEach(id => output[`repeating_${section}_${id}_repeatingOverride`] = values.override);
-                setAttrs(output);
-            });
-        }
-    });
-});
-
-</script>
-
-<script type="text/worker">
-
 // Build (version 1.0.0), generated file toggles
 
 const togglesImports = new (function() {
@@ -4903,9 +5043,20 @@ const togglesImports = new (function() {
 
 const workerName = "toggles"
 
-// Build (version 1.0.0): Source/workers/common/abilitySections.js
+// Build (version 1.0.0): Source/workers/../common/abilitySections.js
 
 
+const abilitySections = [
+    "limit", 
+    "song1", "song2", "song3", 
+    "primary1", "primary2", "primary3", 
+    "ninjutsu1", "ninjutsu2", "ninjutsu3", 
+    "secondary1", "secondary2", "secondary3", 
+    "instant1", "instant2", "instant3", 
+    "technique1", "technique2", "technique3"
+];
+
+this.export.abilitySections = abilitySections;
 
 
 })();
@@ -6371,7 +6522,7 @@ const AbilityRolls = function() {
                         for (let i = 0; i < sectionIds.length; i++) {
                             const sectionId = sectionIds[i];
                             const attribute = attributes[i];
-                            if (values[attribute].trim().toLowerCase().startsWith(abilityName)) {
+                            if (values[attribute].trim().toLowerCase().contains(abilityName)) {
                                 const triggerEvent = {
                                     sourceAttribute: `${sectionId}_runcomboFrom_${rowId}`
                                 };
@@ -6546,6 +6697,21 @@ const StatRoll = function() {
 const statRoll = new StatRoll();
 this.export.StatRoll = StatRoll;
 this.export.statRoll = statRoll;
+
+// Build (version 1.0.0): Source/workers/../common/abilitySections.js
+
+
+const abilitySections = [
+    "limit", 
+    "song1", "song2", "song3", 
+    "primary1", "primary2", "primary3", 
+    "ninjutsu1", "ninjutsu2", "ninjutsu3", 
+    "secondary1", "secondary2", "secondary3", 
+    "instant1", "instant2", "instant3", 
+    "technique1", "technique2", "technique3"
+];
+
+this.export.abilitySections = abilitySections;
 
 // Build (version 1.0.0): Source/workers/../common/utilities.js
 
@@ -7095,10 +7261,6 @@ const engine = new WorkerEngine(new Logger(workerName, true));
 this.export.WorkerEngine = WorkerEngine;
 this.export.engine = engine;
 
-// Build (version 1.0.0): Source/workers/common/abilitySections.js
-
-
-
 // Build (version 1.0.0): Source/workers/common/threadlessPromise.js
 
 
@@ -7120,21 +7282,6 @@ const ThreadLessPromise = class {
 
 
 this.export.ThreadLessPromise = ThreadLessPromise;
-
-// Build (version 1.0.0): Source/workers/../common/abilitySections.js
-
-
-const abilitySections = [
-    "limit", 
-    "song1", "song2", "song3", 
-    "primary1", "primary2", "primary3", 
-    "ninjutsu1", "ninjutsu2", "ninjutsu3", 
-    "secondary1", "secondary2", "secondary3", 
-    "instant1", "instant2", "instant3", 
-    "technique1", "technique2", "technique3"
-];
-
-this.export.abilitySections = abilitySections;
 
 // Build (version 1.0.0): Source/workers/../common/performAbility.js
 
@@ -8729,7 +8876,8 @@ const sheets = {
             resource: "", resourceValue: 0, resourceValue_max: 0, 
             resource2: "none", resource2Value: 0, resource2Value_max: 0, 
             resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-            range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+            range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+            range1Name: "", range2Name: "", range3Name: "", 
             resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
         },
         attributes: { str: 0, dex: 0, vit: 0, int: 0, mnd: 0, defense: 0, magicDefense: 0, vigilance: 0, speed: 0 }
@@ -8750,7 +8898,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 2, dex: 2, vit: 2, int: 2, mnd: 4, defense: 12, magicDefense: 13, vigilance: 14, speed: 5 },
@@ -8795,7 +8944,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 0, dex: 2, vit: 1, int: 5, mnd: 4, defense: 11, magicDefense: 15, vigilance: 14, speed: 5 },
@@ -8824,7 +8974,7 @@ const sheets = {
                 ],
                 instant: [
                     { title: "Addle", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "Immediately before an ability used by an enemy is resolved.", target: "The enemy that triggered this ability.", range: "5 squares", baseEffect: "Reduces the damage dealt by the target's abilities by 2 until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectTarget: "Addle", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Caster/addle.png" },
-                    { title: "Swiftcast", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "When any character ends their turn", baseEffect: "Immediately use on of your magic abilities.", limitation: "Once per phase", hitType: "None", damageType: "Damage", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Caster/swiftcast.png" }
+                    { title: "Swiftcast", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "When any character ends their turn", baseEffect: "Immediately use on of your magic abilities.", limitation: "Once per phase", hitType: "None", damageType: "Effect", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Caster/swiftcast.png" }
                 ],
                 limit: [
                     { title: "Meteor", type: "Limit Break, Magic, Fire-Aspected", cost: 0, uses: 1, uses_max: 1, condition: "Limit Breaks have been made available for this encounter.", trigger: "Any time", target: "All enemies within range", range: "A 5x5 area within 10 squares of this character", baseEffect: "Deals 4d6 damage to all targets.", hitType: "None", damageType: "Damage", baseValue: "4d6", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/General/limit-break.png" }
@@ -8843,7 +8993,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 4, vit: 2, int: 3, mnd: 2, defense: 13, magicDefense: 13, vigilance: 12, speed: 5 },
@@ -8892,7 +9043,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 5, dex: 3, vit: 2, int: 1, mnd: 1, defense: 14, magicDefense: 11, vigilance: 11, speed: 5 },
@@ -8937,7 +9089,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 0, vit: 4, int: 0, mnd: 4, defense: 15, magicDefense: 14, vigilance: 14, speed: 5 },
@@ -8979,7 +9132,8 @@ const sheets = {
                 resource: "Heat", resourceValue: 0, resourceValue_max: 4, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 3, dex: 4, vit: 2, int: 2, mnd: 1, defense: 14, magicDefense: 12, vigilance: 11, speed: 5 },
@@ -9023,7 +9177,8 @@ const sheets = {
                 resource: "Chakra", resourceValue: 3, resourceValue_max: 3, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 1, range3: 0, range3_max: 2, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 1, range3: 0, range3_max: 2,
+                range1Name: "Opo's Fury", range2Name: "Raptor's Fury", range3Name: "Coeurl's Fury", 
                 resourceReset: "full", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 3, vit: 2, int: 1, mnd: 2, defense: 14, magicDefense: 13, vigilance: 12, speed: 5 },
@@ -9071,7 +9226,8 @@ const sheets = {
                 resource: "Mudra", resourceValue: 0, resourceValue_max: 3, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0,
                 resource3: "none", resource3Value: 0, resource3Value_max: 0,
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 5, vit: 2, int: 1, mnd: 3, defense: 13, magicDefense: 12, vigilance: 13, speed: 5 },
@@ -9121,7 +9277,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 0, vit: 5, int: 1, mnd: 2, defense: 16, magicDefense: 13, vigilance: 12, speed: 5 },
@@ -9153,6 +9310,104 @@ const sheets = {
                 ]
             }
         },
+        rdm: {
+            base:  {
+                job: "RDM",
+                jobIcon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Jobs/RDM.png",
+                role: "DPS / Red Mage",
+                level: 30
+            },
+            resources: { 
+                hitPoints: 24, hitPoints_max: 24, magicPoints: 5, magicPoints_max: 5, 
+                resource: "Black Mana", resourceValue: 0, resourceValue_max: 6, 
+                resource2: "White Mana", resource2Value: 0, resource2Value_max: 6, 
+                resource3: "none", resource3Value: 0, resource3Value_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
+                resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
+            },
+            attributes: { str: 0, dex: 4, vit: 2, int: 4, mnd: 2, defense: 13, magicDefense: 13, vigilance: 12, speed: 5 },
+            traits: [
+                { title: "Consecutive Invocation", effect: "On your turn, after resolving the effects of an ability that enables this trait, you may forgo all standard movement until the end of your turn to use a additional invoked primary ability. You may choose a new target when using this additional ability. Consecutive Invocation can only be used once per turn, and does not prevent you from using focus to perform additional secondary action." },
+                { title: "Dualcast", effect: "Dualcast can only be granted once per turn, and is removed at the end of your turn." }
+            ],
+            abilities: {
+                primary: [
+                    { title: "◆◇ Jolt", type: "Primary, Magic, Invoked", cost: 1, uses: 0, uses_max: 0, resource: "MP", target: "Single", range: "10 squares", baseEffect: "Deals 3 damage to the target, grants 1 Black Mana and 1 White Mana, and enables Consecutive Invocation. If this ability is used on your turn, grants Dualcast as well.", hitType: "None", damageType: "Damage", baseValue: "3", restore: "1 Black Mana,1 White Mana", effectSelf: "Dualcast", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/jolt.png" },
+                    { title: "◆◆ Verthunder", type: "Primary, Magic, Lightning-Aspected, Invoked", cost: 1, uses: 0, uses_max: 0, resource: "MP", condition: "You have not performed any primary or secondary actions this turn", target: "Single", range: "10 squares", check: "INT (d20 + 4)", cr: "Target's Magic Defense", baseEffect: "Deals 3 damage to the target and grants 2 Black Mana. If the die rolled for this ability check lands on an even number, the following proc effect triggers.", effect: "Grants Verfire Ready.", directHit: "Deals an additonal 1d6 damage.", limitation: "If Verthunder was used as a primary action, your turn ends immediately after resolving this ability's effects.", stat: "INT", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "1d6", restore: "2 Black Mana", effectSelf: "Verfire Ready", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/verthunder.png" },
+                    { title: "◆◇ Scatter", type: "Primary, Magic, Invoked", cost: 1, resource: "MP", uses: 0, uses_max: 0, condition: "You have not performed any primary or secondary actions this turn", target: "All enemies within range", range: "A 5x5 area within 10 squares of this character", check: "INT (d20 + 4)", cr: "Target's Magic Defense", baseEffect: "Deals 2 damage to all targets and grants 1 Black Mana and 1 White Mana.", directHit: "Deals an additional 1d6 damage.", limitation: "If Scatter was used as a primary action, your turn ends immediately after resolving this ability's effects", stat: "INT", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "1d6", restore: "1 Black Mana,1 White Mana", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/scatter.png" },
+                    { title: "◆◆ Verthunder II", type: "Primary, Magic, Lightning-Aspected Invoked", cost: 1, resource: "MP", uses: 0, uses_max: 0, target: "All enemies within range", range: "A 5x5 area within 10 squares of this character", baseEffect: "Deals 2 damage to all targets, grants 2 Black Mana, and enables Consecutive Invocation.", hitType: "None", damageType: "Damage", baseValue: "2", restore: "2 Black Mana", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/verthunder-ii.png" },
+                    { title: "◇◇ Veraero", type: "Primary, Magic, Wind-Aspected, Invoked", cost: 1, uses: 0, uses_max: 0, resource: "MP", condition: "You have not performed any primary or secondary actions this turn", target: "Single", range: "10 squares", check: "INT (d20 + 4)", cr: "Target's Magic Defense", baseEffect: "Deals 3 damage to the target and grants 2 White Mana. If the die rolled for this ability check lands on an even number, the following proc effect triggers.", effect: "Grants Verstone Ready.", directHit: "Deals an additonal 1d6 damage.", limitation: "If Veraero was used as a primary action, your turn ends immediately after resolving this ability's effects.", stat: "INT", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "1d6", restore: "2 White Mana", effectSelf: "Verstone Ready", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/veraero.png" },
+                    { title: "Sleep", type: "Primary, Magic, Invoked", cost: 2, resource: "MP", uses: 0, uses_max: 0, target: "All enemies within range", range: "A 5x5 area within 10 squares of this character", check: "INT (d20 + 4)", cr: "Target's Magic Defense", baseEffect: "Inflicts Sleep on all targets. If this ability is used on your turn, grants Dualcast as well.", directHit: "Removes all markers generated by all targets.", stat: "INT", hitType: "Hit", damageType: "Effect", hitDie: "1d20cs20", baseValue: "", dhValue: "", effectSelf: "Dualcast", effectTarget: "Sleep", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Caster/sleep.png" },
+                    { title: "◇◇ Veraero II", type: "Primary, Magic, Wind-Aspected Invoked", cost: 1, resource: "MP", uses: 0, uses_max: 0, target: "All enemies within range", range: "A 5x5 area within 10 squares of this character", baseEffect: "Deals 2 damage to all targets, grants 2 White Mana, and enables Consecutive Invocation.", hitType: "None", damageType: "Damage", baseValue: "2", restore: "2 White Mana", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/veraero-ii.png" },
+                    { spacer: true },
+                    { title: "◆◆ Verfire", type: "Primary, Magic, Fire-Aspected, Invoked", cost: 1, uses: 0, uses_max: 0, resource: "MP", condition: "Under the effect of Verfire Ready", target: "Single", range: "10 squares", baseEffect: "Deals 1d6 + 2 damage to the target, grants 2 Black Mana, and enables Consecutive Invocation. If this ability is used on your turn, grants Dualcast as well.", hitType: "None", damageType: "Damage", baseValue: "1d6 + 2", restore: "2 Black Mana", effectSelf: "Dualcast", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/verfire.png" },
+                    { title: "Riposte", type: "Primary, Physical", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "1 square", check: "DEX (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 2 damage to the target.", directHit: "Deals an additonal 2 damage.", stat: "DEX", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "2", dhValue: "2", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/riposte.png" },
+                    { spacer: true },
+                    { title: "◇◇ Verstone", type: "Primary, Magic, Earth-Aspected, Invoked", cost: 1, uses: 0, uses_max: 0, resource: "MP", condition: "Under the effect of Verstone Ready", target: "Single", range: "10 squares", baseEffect: "Deals 1d6 + 2 damage to the target, grants 2 White Mana, and enables Consecutive Invocation. If this ability is used on your turn, grants Dualcast as well.", hitType: "None", damageType: "Damage", baseValue: "1d6 + 2", restore: "2 White Mana", effectSelf: "Dualcast", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/verstone.png" },
+                    { title: "Enchanted Riposte", type: "Primary, Magic", cost: 3, uses: 0, uses_max: 0, resource: "Black Mana,White Mana", target: "Single", range: "1 square", check: "DEX (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 1d6 + 6 damage to the target.", directHit: "Deals an additonal 1d6 damage.", stat: "DEX", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "1d6 + 6", dhValue: "1d6", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/enchanted-riposte.png" }    
+                ],
+                secondary: [
+                    { title: "Red Magic", type: "Secondary", cost: 0, uses: 0, uses_max: 0, condition: "Under the effect of Dualcast and you have not used any magic abilities after being granted Dualcast", baseEffect: "Immediately use one of your invoked magic abilities, ignoring any conditions and limitations, then remove Dualcast. Red Magic can only be used once per turn and does not prevent you from using Consecutive Invocation, provided you have not moved this turn.", hitType: "None", damageType: "Effect", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/red-magic.png" },
+                    { title: "Corps-a-corps", type: "Secondary, Physical", cost: 0, uses: 1, uses_max: 1, target: "Single", range: "5 squares", baseEffect: "Move to the closest empty square within range and adjacent to the target. After moving, if you are adjacent to the target, deal 3 damage to the target.", limitation: "Once per phase", hitType: "None", damageType: "Damage", baseValue: "3", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/RDM/corps-a-corps.png" },
+                    { title: "Lucid Dreaming", type: "Secondary", cost: 0, uses: 1, uses_max: 1, baseEffect: "Recover an additional 1 MP at the end of this round's [Adventurer Step].", limitation: "Once per phase.", hitType: "None", damageType: "Effect", effectSelf: "Lucid Dreaming", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Caster/lucid-dreaming.png" }
+                ],
+                instant: [
+                    { title: "Addle", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "Immediately before an ability used by an enemy is resolved.", target: "The enemy that triggered this ability.", range: "5 squares", baseEffect: "Reduces the damage dealt by the target's abilities by 2 until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectTarget: "Addle", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Caster/addle.png" },
+                    { title: "Swiftcast", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "When any character ends their turn", baseEffect: "Immediately use on of your magic abilities.", limitation: "Once per phase", hitType: "None", damageType: "Effect", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Caster/swiftcast.png" }
+                ],
+                limit: [
+                    { title: "Vermillion Scourge", type: "Limit Break, Magic", cost: 0, uses: 1, uses_max: 1, condition: "Limit Breaks have been made available for this encounter.", trigger: "Any time", target: "All enemies within range", range: "A 5x5 area within 10 squares of this character", baseEffect: "Deals 4d6 damage to all targets, then restores 6HP to all allies within 5 squares of you and grants a barrier equalling the amount of HP restored that exceeds their Max HP.", hitType: "None", damageType: "Damage", baseValue: "4d6", effectTarget: "Vermillion Scourge:Overheal(6)", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/General/limit-break.png" }
+                ]
+            }
+        },
+        sam: {
+            base: {
+                job: "SAM",
+                jobIcon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Jobs/SAM.png",
+                role: "DPS / Samurai",
+                level: 30
+            },
+            resources: { 
+                hitPoints: 26, hitPoints_max: 26, magicPoints: 5, magicPoints_max: 5, 
+                resource: "none", resourceValue: 0, resourceValue_max: 0, 
+                resource2: "none", resource2Value: 0, resource2Value_max: 0, 
+                resource3: "none", resource3Value: 0, resource3Value_max: 0, 
+                range1: 0, range1_max: 1, range2: 0, range2_max: 1, range3: 0, range3_max: 1,
+                range1Name: "Sen: Getsu ☽", range2Name: "Sen: Ka ✿", range3Name: "Sen: Setsu ✸",
+                resourceReset: "full", hasBestial: "false", hasNadi: "false", hasOpo: "true", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
+            },
+            attributes: { str: 4, dex: 2, vit: 2, int: 2, mnd: 2, defense: 13, magicDefense: 12, vigilance: 12, speed: 5 },
+            traits: [
+                { title: "Fugetsu", effect: "While under the effect of Fugetsu, your primary abilities deal an additional 2 damage." },
+                { title: "Fuka", effect: "While nder the effect of Fuka, you may use Noto as a free action once per turn." },
+                { title: "Noto", effect: "You begin encounters and new phases under the effect of Noto. While under the effect of Noto, your vigilance increases by 2 and you receive one advantage die on your ability checks for katana abilities. Noto is removed when you use a katana ability. Outside of encounters, your Vigilance increases by 2 when your weapon is sheathed." }
+            ],
+            abilities: {
+                primary: [
+                    { title: "Hakaze", type: "Primary, Physical, Katana", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "1 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 3 damage to the target. Combo: Samurai Combo: Getsu or Shifu.", directHit: "Deals an additional 2d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "2d6", combo: "Samurai Combo: Getsu,Shifu", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/hakaze.png" },
+                    { title: "Fuga", type: "Primary, Physical, Katana", cost: 0, uses: 0, uses_max: 0, target: "All enemies within range", range: "A 3x3 area adjacent to this character", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 3 damage to all targets.", directHit: "Deals an additional 1d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "1d6", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/fuga.png" },
+                    { title: "☽✿✸ Higanbana", type: "Primary, Physical, Katana, Iaijutsu", cost: "All", uses: 0, uses_max: 0, resource: "Sen", condition: "1 or more Sen", target: "Single", range: "3 squares", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 1d6 + 3 damage and inflicts a DOT(5) on the target.", directHit: "Deals an additional 5 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "1d6 + 3", dhValue: "5", effectTarget: "Higanbana(5)", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/higanbana.png" },
+                    { title: "☽ Samurai Combo: Getsu", type: "Primary, Physical, Katana, Getsu", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "1 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 3 damage to the target. Grants Fugetsu and 1 Sen: Getsu", directHit: "Deals an additional 1d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "1d6", restore: "1 range1", effectSelf: "Fugetsu", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/samurai-combo.png" },
+                    { title: "Enpi", type: "Primary, Physical", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "5 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 5 damage to the target.", directHit: "Deals an additional 1d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "5", dhValue: "1d6", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/enpi.png" },
+                    { spacer: true },
+                    { title: "Shifu", type: "Primary, Physical, Katana", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "1 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 1d6 damage to the target and grants Fuka.", directHit: "Deals an additional 3 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "1d6", dhValue: "3", effectSelf: "Fuka", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/shifu.png" }
+                ],
+                secondary: [
+                    { title: "Noto", type: "Secondary", cost: 0, uses: 0, uses_max: 0, baseEffect: "Grants Noto.", hitType: "None", damageType: "Effect", effectSelf: "Noto", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/noto.png" },
+                    { title: "Leg Sweep", type: "Secondary, Physical", cost: 0, uses: 1, uses_max: 1, target: "Single", range: "1 square", baseEffect: "Stuns the target until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectTarget: "Stun", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Melee/leg-sweep.png" },
+                    { title: "Bloodbath", type: "Secondary", cost: 0, uses: 1, uses_max: 1, baseEffect: "Grants Drain(2) until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectSelf: "Bloodbath(2)", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Melee/bloodbath.png" }
+                ],
+                instant: [
+                    { title: "Third Eye", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "Immediately before an ability used by an enemy within 10 squares is resolved.", baseEffect: "Prevents you from taking damage from the ability that triggered Third Eye if the damage is less than or equal to your Vigilance.", limitation: "Once per phase", hitType: "None", damageType: "Effect", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/third-eye.png" },
+                    { title: "Second Wind", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "When any character ends their turn", baseEffect: "Restores 1d6 + 2 HP", limitation: "Once per phase", hitType: "None", damageType: "Healing", baseValue: "1d6 + 2", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/dps/second-wind.png" },
+                    { title: "Feint", type: "Instant, Physical", cost: 0, uses: 1, uses_max: 1, trigger: "Immediately before an ability used by an enemy is resolved.", target: "The enemy that triggered this ability.", range: "2 squares", baseEffect: "Reduces the damage dealt by the target's abilities by 2 until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectTarget: "Feint", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Melee/feint.png" }
+                ],
+                limit: [
+                    { title: "Doom of the Living", type: "Limit Break", cost: 0, uses: 1, uses_max: 1, condition: "Limit Breaks have been made available for this encounter.", trigger: "Immediately after you make a check", baseEffect: "Change the value the die landed on for the check that triggered Doom of the Living to a 20. If the check was an ability check, use this new value to determine if the ability triggers a proc effect or scores a direct hit or critical. If Doom of the Living was triggered by a single-target ability, its base effect deals an additional 15 damage.", hitType: "None", damageType: "Damage", baseValue: "15", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/General/limit-break.png" }
+                ]
+            }
+        },
         sch: {
             base: {
                 job: "SCH",
@@ -9165,7 +9420,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 0, dex: 1, vit: 2, int: 4, mnd: 5, defense: 12, magicDefense: 15, vigilance: 15, speed: 5 },
@@ -9207,7 +9463,8 @@ const sheets = {
                 resource: "Aetherflow", resourceValue: 2, resourceValue_max: 2, 
                 resource2: "Arcanum", resource2Value: 0, resource2Value_max: 1,
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "full", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 3, vit: 1, int: 5, mnd: 2, defense: 13, magicDefense: 15, vigilance: 12, speed: 5 },
@@ -9258,7 +9515,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 2, vit: 5, int: 0, mnd: 1, defense: 15, magicDefense: 12, vigilance: 11, speed: 5 },
@@ -9300,7 +9558,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 1, vit: 2, int: 3, mnd: 5, defense: 11, magicDefense: 14, vigilance: 15, speed: 5 },
@@ -9342,7 +9601,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 0, dex: 0, vit: 0, int: 0, mnd: 0, defense: 0, magicDefense: 0, vigilance: 0, speed: 5 },
@@ -9373,7 +9633,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 0, dex: 0, vit: 0, int: 0, mnd: 0, defense: 0, magicDefense: 0, vigilance: 0, speed: 5 },
@@ -9401,7 +9662,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 3, dex: 3, vit: 3, int: 3, mnd: 3, defense: 14, magicDefense: 14, vigilance: 13, speed: 5, character_race: "Cloudkin, Chocobo", size: "medium" },
@@ -9425,7 +9687,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 3, dex: 3, vit: 3, int: 3, mnd: 3, defense: 13, magicDefense: 13, vigilance: 13, speed: 5, character_race: "Cloudkin, Chocobo", size: "medium" },
@@ -9449,7 +9712,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 3, dex: 3, vit: 3, int: 3, mnd: 3, defense: 13, magicDefense: 13, vigilance: 13, speed: 5, character_race: "Cloudkin, Chocobo", size: "medium" },
@@ -9490,6 +9754,7 @@ const SheetAttributes = function() {
         "resource2", "resource2Value", "resource2Value_max", 
         "resource3", "resource3Value", "resource3Value_max", 
         "range1", "range1_max", "range2", "range2_max", "range3", "range3_max",
+        "range1Name", "range2Name", "range3Name",
         "resourceReset", "hasBestial", "hasNadi", "hasOpo", "hasSecondaries", "hasInstants", "hasTechniques", "hasLimitBreak"
     ];
 
@@ -10125,173 +10390,48 @@ on("clicked:end", () => {
 
 <script type="text/worker">
 
-// Build (version 1.0.0), generated file attributes
+// Build (version 1.0.0), generated file override
 
-const attributesImports = new (function() {
+const overrideImports = new (function() {
     this.export = {};
 
-const workerName = "attributes"
+const workerName = "override"
+
+// Build (version 1.0.0): Source/workers/../common/abilitySections.js
+
+
+const abilitySections = [
+    "limit", 
+    "song1", "song2", "song3", 
+    "primary1", "primary2", "primary3", 
+    "ninjutsu1", "ninjutsu2", "ninjutsu3", 
+    "secondary1", "secondary2", "secondary3", 
+    "instant1", "instant2", "instant3", 
+    "technique1", "technique2", "technique3"
+];
+
+this.export.abilitySections = abilitySections;
 
 
 })();
 
-// Build: Source/workers/attributes.js
+// Build: Source/workers/override.js
 
 
-// Advantage management
 
-function addAdvantage(change) {
-    getAttrs(["advantage"], values => {
-        const advantage = Math.min(Math.max(values.advantage + change, -3), 3);
-        let numberOfAdvantageDice = Math.abs(advantage);
-        let numberOfDice = 1 + numberOfAdvantageDice;
-        let keepMarker;
-        if (advantage == 0) {
-            keepMarker = "";
-        } else if (advantage > 0) {
-            keepMarker = "kh1";
-        } else {
-            keepMarker = "kl1";
-        }
-        setAttrs({
-            advantage: advantage,
-            d20: numberOfDice + "d20" + keepMarker
-        });
-    });
-}
+const imports = overrideImports.export;
 
-on("clicked:increaseAdvantage", () => {
-    addAdvantage(1);
-});
-
-on("clicked:decreaseAdvantage", () => {
-    addAdvantage(-1);
-});
-
-on("clicked:clearAdvantage", () => {
-    setAttrs({
-        advantage: 0,
-        d20: "1d20"
-    });
-});
-
-// HP Max
-on("change:hitPoints", () => {
-    getAttrs(["hitPoints", "hitPoints_max"], values => {
-        if (values.hitPoints > values.hitPoints_max) {
-            setAttrs({
-                hitPoints: values.hitPoints_max
+// Assign override state
+on('change:override', () => {
+    getAttrs(['override'], values => {
+        log("Changed override to " + values.override);
+        for (let section of imports.abilitySections) {
+            getSectionIDs(`repeating_${section}`, ids => {
+                const output = {};
+                ids.forEach(id => output[`repeating_${section}_${id}_repeatingOverride`] = values.override);
+                setAttrs(output);
             });
         }
-    });
-});
-
-// Barrier Max
-on("change:barrierPoints", (eventInfo) => {
-    log("Set barrier " + JSON.stringify(eventInfo));
-    getAttrs(["barrierPoints"], values => {
-        setAttrs({
-            barrierPoints_max: values.barrierPoints
-        });
-    });
-});
-
-// Resource Max
-on("change:resourceValue", () => {
-    getAttrs(["resourceValue", "resourceValue_max"], values => {
-        if (values.resourceValue > values.resourceValue_max) {
-            log("Reset resource");
-            setAttrs({
-                resourceValue: values.resourceValue_max
-            });
-        }
-    });
-});
-
-// Effective attributes
-on("change:str change:dex change:vit change:int change:mnd change:defense change:magicDefense change:vigilance change:speed", (eventInfo) => {
-    if (eventInfo.sourceType === "sheetworker") {
-        return;
-    }
-
-    log("Attribute changed: " + JSON.stringify(eventInfo));
-    let attribute = eventInfo.sourceAttribute;
-    let previousValue = parseInt(eventInfo.previousValue);
-    if (isNaN(previousValue)) {
-        previousValue = 0;
-    }
-    let newValue = parseInt(eventInfo.newValue);
-    if (isNaN(newValue)) {
-        newValue = 0;
-    }
-    let diff = newValue - previousValue;
-    getAttrs([`${attribute}`, `${attribute}Effective`], values => {
-        let existingValue = parseInt(values[`${attribute}Effective`]);
-        var newAttributes = {};
-        let rawValue = values[attribute];
-        let bottomValue = Math.min(rawValue, 0);
-        if (isNaN(existingValue)) {
-            newAttributes[`${attribute}Effective`] = newValue;
-            newAttributes[`${attribute}Display`] = Math.max(newValue, bottomValue);
-        } else {
-            let effectiveValue = existingValue + diff;
-            newAttributes[`${attribute}Effective`] = effectiveValue;
-            newAttributes[`${attribute}Display`] = Math.max(effectiveValue, bottomValue);
-        }
-        setAttrs(newAttributes);
-    });
-});
-
-</script>
-
-<script type="text/worker">
-
-// Build (version 1.0.0), generated file tabs
-
-const tabsImports = new (function() {
-    this.export = {};
-
-const workerName = "tabs"
-
-
-})();
-
-// Build: Source/workers/tabs.js
-
-
-// Tabs
-
-const buttonlist = ["character", "items", "abilities", "settings"];
-buttonlist.forEach(button => {
-    on(`clicked:${button}`, () => {
-        setAttrs({
-            sheetTab: button
-        });
-    });
-});
-
-// Initial setup
-on("sheet:opened", () => {
-    getAttrs([
-        "d20",
-        "advantage",
-        "mpRecovery",
-        "mpRecoveryBlock",
-        "resourceRecovery",
-        "resource2Recovery",
-        "resource",
-        "resource2"
-    ], values => {
-        setAttrs({
-            d20: values.d20 ?? "1d20",
-            advantage: values.advantage ?? 0,
-            mpRecovery: values.mpRecovery ?? 2,
-            mpRecoveryBlock: values.mpRecoveryBlock ?? "off",
-            resourceRecovery: values.resourceRecovery ?? 0,
-            resource2Recovery: values.resource2Recovery ?? 0,
-            resource: values.resource ?? "",
-            resource2: values.resource2 ?? "none"
-        });
     });
 });
 
