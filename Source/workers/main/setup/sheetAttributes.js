@@ -23,6 +23,7 @@ const SheetAttributes = function() {
         "resource2", "resource2Value", "resource2Value_max", 
         "resource3", "resource3Value", "resource3Value_max", 
         "range1", "range1_max", "range2", "range2_max", "range3", "range3_max",
+        "range1Name", "range2Name", "range3Name",
         "resourceReset", "hasBestial", "hasNadi", "hasOpo", "hasSecondaries", "hasInstants", "hasTechniques", "hasLimitBreak"
     ];
 
