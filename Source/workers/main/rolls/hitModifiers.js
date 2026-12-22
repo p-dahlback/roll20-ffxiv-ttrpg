@@ -93,7 +93,7 @@ const HitModifiers = function() {
         if (effects.abilityAdvantages) {
             advantage += effects.abilityAdvantages.length;
         }
-        if (effects.monkForm && abilityType.includes("Physical")) {
+        if (effects.typeForAdvantage && abilityType.includes(effects.typeForAdvantage)) {
             advantage += 1;
         }
         if (advantage === 0) {

@@ -112,6 +112,7 @@ const EffectUtilities = function() {
                     case "opo-opo form":
                     case "raptor form":
                         result.monkForm = effect;
+                        result.typeForAdvantage = "Physical";
                         break;
                     case "hawk's eye":
                         result.hawksEye = effect;
@@ -120,6 +121,11 @@ const EffectUtilities = function() {
                         result.abilityAdvantages.push(effect);
                         result.expireOnPrimaryUse.push(effect);
                         result.expireOnSecondaryUse.push(effect);
+                        break;
+                    case "noto":
+                        result.typeForAdvantage = "Katana";
+                        // Noto expires on usage of some abilities, just like an X Ready effect
+                        result.readyEffects.push(effect);
                         break;
                     case "overheated":
                         result.notifyProcs.push("Overheated proc: Target the lowest CR");

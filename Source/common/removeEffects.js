@@ -70,7 +70,7 @@ const RemoveEffects = function(customEngine) {
 
     this.consumeEffect = function (effect) {
         this.engine().logd("Consuming effect " + JSON.stringify(effect));
-        this.engine().remove(effect);
+        this.remove(effect);
 
         let effectName = effect.specialType || effectData.effects[effect.type.replace("(x)", "")].name;
         return `Consumed ${(effectName.replace("(X)", effect.value))}`;
@@ -78,18 +78,27 @@ const RemoveEffects = function(customEngine) {
 
     this.shouldConsumeReadyEffect = function(damageRoll, effect) {
         let isReadyType = effect.type === "ready(x)" || effect.data.maskedType === "ready(x)";
-        if (!isReadyType) {
+        let removeOnType = effect.data.removeOnType;
+        if (!isReadyType && !removeOnType) {
             return false;
         }
         let specialType = effect.specialType.toLowerCase();
         let normalizedName = damageRoll.title.toLowerCase();
         let normalizedCondition = damageRoll.condition.toLowerCase();
+        let normalizedType = damageRoll.type.toLowerCase();
         let value = (effect.value ?? "").toLowerCase();
         
-        return specialType.includes(normalizedName) ||
-               normalizedCondition.includes(specialType) ||
-               (isReadyType && value === normalizedName) ||
-               (isReadyType && value && normalizedCondition.includes(value));
+        if (removeOnType && normalizedType.includes(removeOnType)) {
+            return true;
+        }
+
+        if (isReadyType) {
+            return specialType.includes(normalizedName) ||
+                normalizedCondition.includes(specialType) ||
+                value === normalizedName ||
+                (value && normalizedCondition.includes(value));
+        }
+        return false;
     };
 
     this.resetSpecialEffects = function(name) {

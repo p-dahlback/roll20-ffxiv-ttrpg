@@ -74,6 +74,7 @@ const AddEffectParser = function(msg) {
             effect.statusType = data.statusType;
             effect.description = data.description;
             effect.expiry = data.expiry;
+            effect.removeOnType = data.removeOnType;
             effects.push(effect);
         }
         return {

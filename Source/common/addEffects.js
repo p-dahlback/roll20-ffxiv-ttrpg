@@ -80,6 +80,10 @@ const AddEffects = function(customEngine, customRemove, customRest) {
                 }
             }
 
+            if (value) {
+                value = value.replace("|", ",");
+            }
+
             let initValues = {
                 id: this.engine().generateId(),
                 type: data.type,
@@ -138,10 +142,12 @@ const AddEffects = function(customEngine, customRemove, customRest) {
         };
     };
 
-    this.resolveAttributes = function(id, effectName, value) {
+    this.resolveAttributes = function(id, effect, value) {
+        let effectName = effect.adjustedName;
         this.engine().logd("Resolving attributes " + effectName);
-        switch (effectName) {
-            case "attribute": {
+        switch (effect.data.maskedType || effectName) {
+            case "attribute":
+            case "attribute(x)": {
                 this.engine().logd("Resolving attributes for attribute(x)");
                 if (!value) {
                     // Unable to deal with this until value has been set
@@ -403,7 +409,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
         let skip = effect.data.expiry === "ephemeral";
 
         this.resolveAbilities(effect.adjustedName);
-        this.resolveAttributes(id, effect.adjustedName, value);
+        this.resolveAttributes(id, effect, value);
         switch (effect.adjustedName) {
             case "astral_fire": {
                 // Clear MP recovery
@@ -452,7 +458,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
                 break;
             }
             case "consume": {
-                let specification = value.split("|");
+                let specification = value.split(",");
                 let item = specification[0].trim();
                 var effectValue = "";
                 if (specification.length > 1) {
