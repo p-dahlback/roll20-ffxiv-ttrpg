@@ -99,7 +99,7 @@ const EffectData = function() {
         mug: { matches: ["mug", "mugging"], type: "special", maskedType: "matched", matchingType: "mugged", specialType: "Mug", name: "Mug", statusType: "Enhancement", expiry: "start", duplicate: "block", description: "Increases the damage the target takes from abilities by 1." },
         mugged: { matches: ["mugged"], type: "special", specialType: "Mugged", name: "Mugged", marker: "mugged", statusType: "Enfeeblement", expiry: "sourceStart", description: "Increases the damage you take from abilities by 1 until the character who inflicted this status starts their next turn." },
         ninjutsu_cooldown: { matches: ["ninjutsu cooldown", "ncooldown", "ninjutsu"], type: "special", specialType: "Ninjutsu Cooldown", name: "Ninjutsu Cooldown", statusType: "Enhancement", expiry: "turn2", duplicate: "replace", description: "You cannot use Ninjutsu abilities. Ninjutsu Cooldown cannot be removed by effects that remove enfeeblements." },
-        noto: { matches: ["noto"], type: "special", maskedType: "attribute(x)", specialType: "Noto", statusType: "Enhancement", name: "Noto", expiry: "use", removeOnType: "katana", description: "While under the effect of Noto, your Vigilance increases and you receive one advantage die on your ability checks for katana abilities. Noto is removed when you use a katana ability or unsheath your weapon." },
+        noto: { matches: ["noto"], type: "special", maskedType: "attribute(x)", specialType: "Noto", statusType: "Enhancement", name: "Noto", expiry: "use", persistThroughRest: true, removeOnType: "katana", duplicate: "block", description: "While under the effect of Noto, your Vigilance increases and you receive one advantage die on your ability checks for katana abilities. Noto is removed when you use a katana ability or unsheath your weapon." },
         opo_opo_form: { matches: ["opo-opo form", "opo", "opo form", "opo opo form", "oform", "monk1", "m1"], type: "special", maskedType: "ready(x)", specialType: "Opo-Opo Form", statusType: "Enhancement", name: "Opo-Opo Form", expiry: "turn2", duplicate: "replace", description: "Enhances Bootshine and Dragon Kick." },
         overheated: { matches: ["overheated", "overheat", "heat"], type: "special", specialType: "Overheated", name: "Overheated", statusType: "Enhancement", expiry: "start", duplicate: "block", description: "While under the effect of Overheated, use the lower of the target's Defense or Magic Defense as the CR for your ability checks." },
         paralyzed: { matches: ["paralysis", "paralyze", "paralyzed"], type: "paralyzed", maskedType: "paralyzed", statusType: "Enfeeblement", marker: "paralyzed", name: "Paralyzed", expiry: "turn", curable: true, duplicate: "block", description: "If you use a Primary ability and roll a 5 or lower for its ability check, Paralysis interrupts the ability, negating it completely. Do not resolve any of its effects or spend any resources." },
@@ -1516,10 +1516,10 @@ const Rest = function(customEngine, customRemove, customPerform) {
         return this.customPerform ?? performAbility;
     };
 
-    this.restByType = function(type) {
+    this.rest = function(type) {
         switch (type) {
             case "rest":
-                this.rest();
+                this.longRest();
                 break;
             case "phase":
                 this.phase();
@@ -1533,8 +1533,8 @@ const Rest = function(customEngine, customRemove, customPerform) {
         }
     };
 
-    this.rest = function() {
-        this.engine().logd("Initiating rest");
+    this.longRest = function() {
+        this.engine().logd("Initiating long rest");
         this.reset(this.attributeList, ["end", "permanent"], "rest");
     };
 
@@ -1554,7 +1554,7 @@ const Rest = function(customEngine, customRemove, customPerform) {
         this.engine().getAttrsAndEffects(attributes, (values, effects) => {
             this.engine().logd("Removing effects");
             for (let effect of effects.effects) {
-                if (exceptedEffectExpiries.includes(effect.expiry)) {
+                if (effect.data.persistThroughRest || exceptedEffectExpiries.includes(effect.expiry)) {
                     continue;
                 }
                 this.removeEffects().remove(effect);
@@ -1602,7 +1602,9 @@ this.export.rest = rest;
 // Build (version 1.0.0): Source/mods/../common/addEffects.js
 
 
-const EffectState = function(hitPoints, hitPoints_max, barrierPoints, dice, existingEffects) {
+const EffectState = function(job, level, hitPoints, hitPoints_max, barrierPoints, dice, existingEffects) {
+    this.job = job;
+    this.level = level;
     this.hitPoints = hitPoints;
     this.hitPoints_max = hitPoints_max;
     this.barrierPoints = barrierPoints;
@@ -2194,8 +2196,15 @@ const AddEffects = function(customEngine, customRemove, customRest) {
             case "phase":
             case "rest": {
                 let restType = effect.adjustedName == "phase" ? "phase" : value.toLowerCase();
-                this.rest().restByType(restType);
+                this.rest().rest(restType);
                 summaries.push(`Reset resources: ${restType}`);
+
+                if (state.job === "SAM") {
+                    // Apply Noto
+                    let value = state.level >= 50 ? 3 : 2;
+                    let result = this.addBySpecificationString(state, [`Noto(Vigilance|${value})`]);
+                    summaries.push(result.summary);
+                }
                 break;
             }
             case "restore": {
@@ -2738,8 +2747,10 @@ const AddEffectResolver = function(logger) {
                 let performAbilityHandler = new PerformAbility(engine);
                 let restHandler = new Rest(engine, removalHandler, performAbilityHandler);
                 let addHandler = new AddEffects(engine, removalHandler, restHandler);
-                engine.getAttrsAndEffects(["hitPoints", "barrierPoints"], (values, effects) => {
+                engine.getAttrsAndEffects(["job", "level", "hitPoints", "barrierPoints"], (values, effects) => {
                     let state = new EffectState(
+                        values.job,
+                        values.level,
                         values.hitPoints, 
                         values.hitPoints_max, 
                         values.barrierPoints, 

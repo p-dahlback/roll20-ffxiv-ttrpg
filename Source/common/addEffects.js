@@ -3,7 +3,9 @@
 const effectData = {}; const engine = {}; const effectUtilities = {}; const removeEffects = {}; const rest = {}; const unpackNaN = {};
 /*build:end*/
 
-const EffectState = function(hitPoints, hitPoints_max, barrierPoints, dice, existingEffects) {
+const EffectState = function(job, level, hitPoints, hitPoints_max, barrierPoints, dice, existingEffects) {
+    this.job = job;
+    this.level = level;
     this.hitPoints = hitPoints;
     this.hitPoints_max = hitPoints_max;
     this.barrierPoints = barrierPoints;
@@ -595,8 +597,15 @@ const AddEffects = function(customEngine, customRemove, customRest) {
             case "phase":
             case "rest": {
                 let restType = effect.adjustedName == "phase" ? "phase" : value.toLowerCase();
-                this.rest().restByType(restType);
+                this.rest().rest(restType);
                 summaries.push(`Reset resources: ${restType}`);
+
+                if (state.job === "SAM") {
+                    // Apply Noto
+                    let value = state.level >= 50 ? 3 : 2;
+                    let result = this.addBySpecificationString(state, [`Noto(Vigilance|${value})`]);
+                    summaries.push(result.summary);
+                }
                 break;
             }
             case "restore": {

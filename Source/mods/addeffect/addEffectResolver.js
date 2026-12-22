@@ -36,8 +36,10 @@ const AddEffectResolver = function(logger) {
                 let performAbilityHandler = new PerformAbility(engine);
                 let restHandler = new Rest(engine, removalHandler, performAbilityHandler);
                 let addHandler = new AddEffects(engine, removalHandler, restHandler);
-                engine.getAttrsAndEffects(["hitPoints", "barrierPoints"], (values, effects) => {
+                engine.getAttrsAndEffects(["job", "level", "hitPoints", "barrierPoints"], (values, effects) => {
                     let state = new EffectState(
+                        values.job,
+                        values.level,
                         values.hitPoints, 
                         values.hitPoints_max, 
                         values.barrierPoints, 

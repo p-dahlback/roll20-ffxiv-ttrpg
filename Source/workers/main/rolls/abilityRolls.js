@@ -83,7 +83,7 @@ const damageAbilityAttributes = function(section, rowId) {
     ];
 };
 const damageCharacterAttributes = [
-    "level", "barrierPoints",
+    "job", "level", "barrierPoints",
     "hitPoints", "hitPoints_max",
     "magicPoints", "magicPoints_max",
     "resource", "resourceValue", "resourceValue_max",
@@ -322,6 +322,8 @@ const AbilityRolls = function() {
             let consumedEffectSummary = removeEffects.consumeOnAbility(modifiedRoll, effects);
 
             let state = new EffectState(
+                values.job,
+                values.level,
                 values.hitPoints, 
                 values.hitPoints_max, 
                 values.barrierPoints, 

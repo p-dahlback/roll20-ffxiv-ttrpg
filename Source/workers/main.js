@@ -154,13 +154,46 @@ on("remove:repeating_effects", eventInfo => {
 // Rest
 
 on("clicked:rest", () => {
-    imports.rest.rest();
+    imports.engine.getAttrsAndEffects(["job", "level", "hitPoints", "hitPoints_max", "barrierPoints"], (values, effects) => {
+        let state = new imports.EffectState(
+            values.job,
+            values.level,
+            values.hitPoints,
+            values.hitPoints_max,
+            values.barrierPoints,
+            {},
+            effects
+        );
+        imports.addEffects.addBySpecificationString(state, ["rest(rest)"]);
+    });
 });
 
 on("clicked:phase", () => {
-    imports.rest.phase();
+    imports.engine.getAttrsAndEffects(["job", "level", "hitPoints", "hitPoints_max", "barrierPoints"], (values, effects) => {
+        let state = new imports.EffectState(
+            values.job,
+            values.level,
+            values.hitPoints,
+            values.hitPoints_max,
+            values.barrierPoints,
+            {},
+            effects
+        );
+        imports.addEffects.addBySpecificationString(state, ["phase"]);
+    });
 });
 
 on("clicked:end", () => {
-    imports.rest.end();
+    imports.engine.getAttrsAndEffects(["job", "level", "hitPoints", "hitPoints_max", "barrierPoints"], (values, effects) => {
+        let state = new imports.EffectState(
+            values.job,
+            values.level,
+            values.hitPoints,
+            values.hitPoints_max,
+            values.barrierPoints,
+            {},
+            effects
+        );
+        imports.addEffects.addBySpecificationString(state, ["rest(end)"]);
+    });
 });

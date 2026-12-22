@@ -3,7 +3,9 @@
 class AddEffects {}; class RemoveEffects {}; class PerformAbility {}; class Rest {}; class EffectState {}; const unpackNaN = {};
 /*build:end*/
 
-const EffectResolverState = function(hitPoints, hitPoints_max, barrierPoints, magicPoints, existingEffects, expiries) {
+const EffectResolverState = function(job, level, hitPoints, hitPoints_max, barrierPoints, magicPoints, existingEffects, expiries) {
+    this.job = job;
+    this.level = level;
     this.hitPoints = hitPoints;
     this.hitPoints_max = hitPoints_max;
     this.barrierPoints = barrierPoints;
@@ -13,6 +15,8 @@ const EffectResolverState = function(hitPoints, hitPoints_max, barrierPoints, ma
 
     this.effectState = function() {
         return new EffectState(
+            this.job,
+            this.level,
             this.hitPoints,
             this.hitPoints_max,
             this.barrierPoints,
@@ -29,9 +33,11 @@ const EffectResolver = function(engine, removeEffects, rest, engineFactory) {
     this.engineFactory = engineFactory;
 
     this.resolve = function(expiries, shouldUpdateExpiries, completion) {
-        let attributes = ["hitPoints", "hitPoints_max", "barrierPoints", "magicPoints"];
+        let attributes = ["job", "level", "hitPoints", "hitPoints_max", "barrierPoints", "magicPoints"];
         this.engine.getAttrsAndEffects(attributes, (values, effects) => {
             let state = new EffectResolverState(
+                values.job,
+                values.level,
                 values.hitPoints,
                 values.hitPoints_max,
                 values.barrierPoints,

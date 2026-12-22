@@ -31,10 +31,10 @@ const Rest = function(customEngine, customRemove, customPerform) {
         return this.customPerform ?? performAbility;
     };
 
-    this.restByType = function(type) {
+    this.rest = function(type) {
         switch (type) {
             case "rest":
-                this.rest();
+                this.longRest();
                 break;
             case "phase":
                 this.phase();
@@ -48,8 +48,8 @@ const Rest = function(customEngine, customRemove, customPerform) {
         }
     };
 
-    this.rest = function() {
-        this.engine().logd("Initiating rest");
+    this.longRest = function() {
+        this.engine().logd("Initiating long rest");
         this.reset(this.attributeList, ["end", "permanent"], "rest");
     };
 
@@ -69,7 +69,7 @@ const Rest = function(customEngine, customRemove, customPerform) {
         this.engine().getAttrsAndEffects(attributes, (values, effects) => {
             this.engine().logd("Removing effects");
             for (let effect of effects.effects) {
-                if (exceptedEffectExpiries.includes(effect.expiry)) {
+                if (effect.data.persistThroughRest || exceptedEffectExpiries.includes(effect.expiry)) {
                     continue;
                 }
                 this.removeEffects().remove(effect);
