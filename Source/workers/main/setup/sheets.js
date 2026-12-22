@@ -10,7 +10,8 @@ const sheets = {
             resource: "", resourceValue: 0, resourceValue_max: 0, 
             resource2: "none", resource2Value: 0, resource2Value_max: 0, 
             resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-            range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+            range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+            range1Name: "", range2Name: "", range3Name: "", 
             resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
         },
         attributes: { str: 0, dex: 0, vit: 0, int: 0, mnd: 0, defense: 0, magicDefense: 0, vigilance: 0, speed: 0 }
@@ -31,7 +32,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 2, dex: 2, vit: 2, int: 2, mnd: 4, defense: 12, magicDefense: 13, vigilance: 14, speed: 5 },
@@ -76,7 +78,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 0, dex: 2, vit: 1, int: 5, mnd: 4, defense: 11, magicDefense: 15, vigilance: 14, speed: 5 },
@@ -124,7 +127,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 4, vit: 2, int: 3, mnd: 2, defense: 13, magicDefense: 13, vigilance: 12, speed: 5 },
@@ -173,7 +177,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 5, dex: 3, vit: 2, int: 1, mnd: 1, defense: 14, magicDefense: 11, vigilance: 11, speed: 5 },
@@ -218,7 +223,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 0, vit: 4, int: 0, mnd: 4, defense: 15, magicDefense: 14, vigilance: 14, speed: 5 },
@@ -260,7 +266,8 @@ const sheets = {
                 resource: "Heat", resourceValue: 0, resourceValue_max: 4, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 3, dex: 4, vit: 2, int: 2, mnd: 1, defense: 14, magicDefense: 12, vigilance: 11, speed: 5 },
@@ -304,7 +311,8 @@ const sheets = {
                 resource: "Chakra", resourceValue: 3, resourceValue_max: 3, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 1, range3: 0, range3_max: 2, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 1, range3: 0, range3_max: 2,
+                range1Name: "Opo's Fury", range2Name: "Raptor's Fury", range3Name: "Coeurl's Fury", 
                 resourceReset: "full", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 3, vit: 2, int: 1, mnd: 2, defense: 14, magicDefense: 13, vigilance: 12, speed: 5 },
@@ -352,7 +360,8 @@ const sheets = {
                 resource: "Mudra", resourceValue: 0, resourceValue_max: 3, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0,
                 resource3: "none", resource3Value: 0, resource3Value_max: 0,
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 5, vit: 2, int: 1, mnd: 3, defense: 13, magicDefense: 12, vigilance: 13, speed: 5 },
@@ -402,7 +411,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 0, vit: 5, int: 1, mnd: 2, defense: 16, magicDefense: 13, vigilance: 12, speed: 5 },
@@ -446,7 +456,8 @@ const sheets = {
                 resource: "Black Mana", resourceValue: 0, resourceValue_max: 6, 
                 resource2: "White Mana", resource2Value: 0, resource2Value_max: 6, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 0, dex: 4, vit: 2, int: 4, mnd: 2, defense: 13, magicDefense: 13, vigilance: 12, speed: 5 },
@@ -484,6 +495,53 @@ const sheets = {
                 ]
             }
         },
+        sam: {
+            base: {
+                job: "SAM",
+                jobIcon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Jobs/SAM.png",
+                role: "DPS / Samurai",
+                level: 30
+            },
+            resources: { 
+                hitPoints: 26, hitPoints_max: 26, magicPoints: 5, magicPoints_max: 5, 
+                resource: "", resourceValue: 0, resourceValue_max: 0, 
+                resource2: "none", resource2Value: 0, resource2Value_max: 0, 
+                resource3: "none", resource3Value: 0, resource3Value_max: 0, 
+                range1: 0, range1_max: 1, range2: 0, range2_max: 1, range3: 0, range3_max: 1,
+                range1Name: "Sen: Getsu ☽", range2Name: "Sen: Ka ✿", range3Name: "Sen: Setsu ✸",
+                resourceReset: "full", hasBestial: "false", hasNadi: "false", hasOpo: "true", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
+            },
+            attributes: { str: 4, dex: 2, vit: 2, int: 2, mnd: 2, defense: 13, magicDefense: 12, vigilance: 12, speed: 5 },
+            traits: [
+                { title: "Fugetsu", effect: "While under the effect of Fugetsu, your primary abilities deal an additional 2 damage." },
+                { title: "Fuka", effect: "While nder the effect of Fuka, you may use Noto as a free action once per turn." },
+                { title: "Noto", effect: "You begin encounters and new phases under the effect of Noto. While under the effect of Noto, your vigilance increases by 2 and you receive one advantage die on your ability checks for katana abilities. Noto is removed when you use a katana ability. Outside of encounters, your Vigilance increases by 2 when your weapon is sheathed." }
+            ],
+            abilities: {
+                primary: [
+                    { title: "Hakaze", type: "Primary, Physical, Katana", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "1 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 3 damage to the target. Combo: Samurai Combo: Getsu or Shifu.", directHit: "Deals an additional 2d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "2d6", combo: "Samurai Combo: Getsu,Shifu", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/hakaze.png" },
+                    { title: "Fuga", type: "Primary, Physical, Katana", cost: 0, uses: 0, uses_max: 0, target: "All enemies within range", range: "A 3x3 area adjacent to this character", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 3 damage to all targets.", directHit: "Deals an additional 1d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "1d6", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/fuga.png" },
+                    { title: "☽✿✸ Higanbana", type: "Primary, Physical, Katana, Iaijutsu", cost: "All", uses: 0, uses_max: 0, resource: "Sen", condition: "1 or more Sen", target: "Single", range: "3 squares", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 1d6 + 3 damage and inflicts a DOT(5) on the target.", directHit: "Deals an additional 5 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "1d6 + 3", dhValue: "5", effectTarget: "Higanbana(5)", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/higanbana.png" },
+                    { title: "☽ Samurai Combo: Getsu", type: "Primary, Physical, Katana, Getsu", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "1 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 3 damage to the target. Grants Fugetsu and 1 Sen: Getsu", directHit: "Deals an additional 1d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "3", dhValue: "1d6", restore: "1 range1", effectSelf: "Fugetsu", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/samurai-combo.png" },
+                    { title: "Enpi", type: "Primary, Physical", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "5 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 5 damage to the target.", directHit: "Deals an additional 1d6 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "5", dhValue: "1d6", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/enpi.png" },
+                    { spacer: true },
+                    { title: "Shifu", type: "Primary, Physical, Katana", cost: 0, uses: 0, uses_max: 0, target: "Single", range: "1 square", check: "STR (d20 + 4)", cr: "Target's Defense", baseEffect: "Deals 1d6 damage to the target and grants Fuka.", directHit: "Deals an additional 3 damage.", stat: "STR", hitType: "Hit", damageType: "Damage", hitDie: "1d20cs20", baseValue: "1d6", dhValue: "3", effectSelf: "Fuka", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/shifu.png" }
+                ],
+                secondary: [
+                    { title: "Noto", type: "Secondary", cost: 0, uses: 0, uses_max: 0, baseEffect: "Grants Noto.", hitType: "None", damageType: "Effect", effectSelf: "Noto", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/noto.png" },
+                    { title: "Leg Sweep", type: "Secondary, Physical", cost: 0, uses: 1, uses_max: 1, target: "Single", range: "1 square", baseEffect: "Stuns the target until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectTarget: "Stun", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Melee/leg-sweep.png" },
+                    { title: "Bloodbath", type: "Secondary", cost: 0, uses: 1, uses_max: 1, baseEffect: "Grants Drain(2) until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectSelf: "Bloodbath(2)", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Melee/bloodbath.png" }
+                ],
+                instant: [
+                    { title: "Third Eye", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "Immediately before an ability used by an enemy within 10 squares is resolved.", baseEffect: "Prevents you from taking damage from the ability that triggered Third Eye if the damage is less than or equal to your Vigilance.", limitation: "Once per phase", hitType: "None", damageType: "Effect", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/SAM/third-eye.png" },
+                    { title: "Second Wind", type: "Instant", cost: 0, uses: 1, uses_max: 1, trigger: "When any character ends their turn", baseEffect: "Restores 1d6 + 2 HP", limitation: "Once per phase", hitType: "None", damageType: "Healing", baseValue: "1d6 + 2", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/dps/second-wind.png" },
+                    { title: "Feint", type: "Instant, Physical", cost: 0, uses: 1, uses_max: 1, trigger: "Immediately before an ability used by an enemy is resolved.", target: "The enemy that triggered this ability.", range: "2 squares", baseEffect: "Reduces the damage dealt by the target's abilities by 2 until the end of this turn.", limitation: "Once per phase", hitType: "None", damageType: "Effect", effectTarget: "Feint", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/Melee/feint.png" }
+                ],
+                limit: [
+                    { title: "Doom of the Living", type: "Limit Break", cost: 0, uses: 1, uses_max: 1, condition: "Limit Breaks have been made available for this encounter.", trigger: "Immediately after you make a check", baseEffect: "Change the value the die landed on for the check that triggered Doom of the Living to a 20. If the check was an ability check, use this new value to determine if the ability triggers a proc effect or scores a direct hit or critical. If Doom of the Living was triggered by a single-target ability, its base effect deals an additional 15 damage.", hitType: "None", damageType: "Damage", baseValue: "15", icon: "https://raw.githubusercontent.com/p-dahlback/roll20-ffxiv-ttrpg/refs/heads/main/Images/Abilities/General/limit-break.png" }
+                ]
+            }
+        },
         sch: {
             base: {
                 job: "SCH",
@@ -496,7 +554,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 0, dex: 1, vit: 2, int: 4, mnd: 5, defense: 12, magicDefense: 15, vigilance: 15, speed: 5 },
@@ -538,7 +597,8 @@ const sheets = {
                 resource: "Aetherflow", resourceValue: 2, resourceValue_max: 2, 
                 resource2: "Arcanum", resource2Value: 0, resource2Value_max: 1,
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "full", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 3, vit: 1, int: 5, mnd: 2, defense: 13, magicDefense: 15, vigilance: 12, speed: 5 },
@@ -589,7 +649,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 4, dex: 2, vit: 5, int: 0, mnd: 1, defense: 15, magicDefense: 12, vigilance: 11, speed: 5 },
@@ -631,7 +692,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "true", hasInstants: "true", hasTechniques: "false", hasLimitBreak: "true"
             },
             attributes: { str: 1, dex: 1, vit: 2, int: 3, mnd: 5, defense: 11, magicDefense: 14, vigilance: 15, speed: 5 },
@@ -673,7 +735,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 0, dex: 0, vit: 0, int: 0, mnd: 0, defense: 0, magicDefense: 0, vigilance: 0, speed: 5 },
@@ -704,7 +767,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 0, dex: 0, vit: 0, int: 0, mnd: 0, defense: 0, magicDefense: 0, vigilance: 0, speed: 5 },
@@ -732,7 +796,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 3, dex: 3, vit: 3, int: 3, mnd: 3, defense: 14, magicDefense: 14, vigilance: 13, speed: 5, character_race: "Cloudkin, Chocobo", size: "medium" },
@@ -756,7 +821,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 3, dex: 3, vit: 3, int: 3, mnd: 3, defense: 13, magicDefense: 13, vigilance: 13, speed: 5, character_race: "Cloudkin, Chocobo", size: "medium" },
@@ -780,7 +846,8 @@ const sheets = {
                 resource: "", resourceValue: 0, resourceValue_max: 0, 
                 resource2: "none", resource2Value: 0, resource2Value_max: 0, 
                 resource3: "none", resource3Value: 0, resource3Value_max: 0, 
-                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0, 
+                range1: 0, range1_max: 0, range2: 0, range2_max: 0, range3: 0, range3_max: 0,
+                range1Name: "", range2Name: "", range3Name: "", 
                 resourceReset: "", hasBestial: "false", hasNadi: "false", hasOpo: "false", hasSecondaries: "false", hasInstants: "false", hasTechniques: "false", hasLimitBreak: "false"
             },
             attributes: { str: 3, dex: 3, vit: 3, int: 3, mnd: 3, defense: 13, magicDefense: 13, vigilance: 13, speed: 5, character_race: "Cloudkin, Chocobo", size: "medium" },
