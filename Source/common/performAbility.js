@@ -31,9 +31,9 @@ const PerformAbility = function(customEngine) {
             resource: values.resource, resourceValue: values.resourceValue, resourceValue_max: values.resourceValue_max,
             resource2: values.resource2, resource2Value: values.resource2Value, resource2Value_max: values.resource2Value_max,
             resource3: values.resource3, resource3Value: values.resource3Value, resource3Value_max: values.resource3Value_max,
-            range1: values.range1, range1_max: values.range1_max,
-            range2: values.range2, range2_max: values.range2_max,
-            range3: values.range3, range3_max: values.range3_max,
+            range1: values.range1, range1_max: values.range1_max, range1Name: values.range1Name,
+            range2: values.range2, range2_max: values.range2_max, range2Name: values.range2Name,
+            range3: values.range3, range3_max: values.range3_max, range3Name: values.range3Name,
             uses: uses, usesMax: usesMax, abilityPath: abilityPath
         };
         state[`${abilityPath}_uses`] = uses;
@@ -87,25 +87,32 @@ const PerformAbility = function(customEngine) {
                 summary: ""
             };
         }
-        let specification = this.resourceSpecification(damageRoll.resource, state);
-        if (!specification) {
-            return {
-                success: false,
-                state: state,
-                summary: `Couldn't parse resource ${damageRoll.resource}`
-            };
-        }
-        this.engine().logd("Spending resources");
-        let previousValue = state[specification.attributeName];
-        let result = this.spendResource(damageRoll.cost, specification, state);
-        var modifiedState = result.state;
-        if (result.success) {
-            modifiedState.didSpendAllMp = specification.resourceType === "MP" && damageRoll.cost == previousValue;
+        let costTypes = damageRoll.resource.split(",");
+        var aggregatedResult = true;
+        var summaries = [];
+        for (let costType of costTypes) {
+            let specification = this.resourceSpecification(costType, state);
+            if (!specification) {
+                return {
+                    success: false,
+                    state: state,
+                    summary: `Couldn't parse resource ${damageRoll.resource}`
+                };
+            }
+            this.engine().logd("Spending " + costType);
+            let previousValue = state[specification.attributeName];
+            let result = this.spendResource(damageRoll, specification, state);
+            var modifiedState = result.state;
+            if (result.success) {
+                modifiedState.didSpendAllMp = specification.resourceType === "MP" && damageRoll.cost == previousValue;
+            }
+            aggregatedResult = aggregatedResult && result.success;
+            summaries.push(result.summary);
         }
         return {
-            success: result.success,
+            success: aggregatedResult,
             state: modifiedState,
-            summary: result.summary
+            summary: summaries.join(", ")
         };
     };
     //#endregion
@@ -126,7 +133,7 @@ const PerformAbility = function(customEngine) {
             attributeName: `${state.abilityPath}_uses`,
             attributeNameMax: `${state.abilityPath}_uses_max`
         };
-        let result = this.spendResource(1, specification, state);
+        let result = this.spendResource({ cost: 1, spendAll: false}, specification, state);
         var modifiedState = result.state;
 
         if (!result.success && damageRoll.cost > 0) {
@@ -251,7 +258,8 @@ const PerformAbility = function(customEngine) {
     //#endregion
 
     //#region Helpers
-    this.spendResource = function(cost, specification, state) {
+    this.spendResource = function(roll, specification, state) {
+        var cost = roll.cost;
         if (state.isGeneric) {
             return { 
                 state: state, 
@@ -266,6 +274,16 @@ const PerformAbility = function(customEngine) {
                 summary: `Unable to expend ability cost - resource was not defined`
             };
         }
+
+        // Sen are always all spent at once
+        if (specification.resourceType == "sen") {
+            return this.spendSen(state);
+        }
+
+        if (roll.spendAll) {
+            cost = state[specification.attributeName];
+        }
+
         if (cost <= 0) {
             return {
                 state: state,
@@ -308,6 +326,34 @@ const PerformAbility = function(customEngine) {
         }
     };
 
+    this.spendSen = function(state) {
+        if (state.range1 <= 0 && state.range2 <= 0 && state.range3 <= 0) {
+            return {
+                state: state,
+                success: false,
+                summary: `No Sen available to spend.`
+            };
+        }
+
+        var modifiedState = state;
+        var attributes = {};
+        attributes["range1"] = 0;
+        attributes["range2"] = 0;
+        attributes["range3"] = 0;
+        modifiedState["range1"] = 0;
+        modifiedState["range2"] = 0;
+        modifiedState["range3"] = 0;
+        this.engine().set(attributes);
+
+        const resultString = `Spent All Sen`;
+        this.engine().logd(resultString);
+        return {
+            state: modifiedState,
+            success: true,
+            summary: resultString
+        };
+    };
+
     this.resourceSpecification = function(resourceType, state) {
         if (!resourceType) {
             return null;
@@ -315,9 +361,9 @@ const PerformAbility = function(customEngine) {
 
         const resourceNames = [state.resource, state.resource2, state.resource3].filter(name => name);
         const ranges = [
-            { key: "range1", name: "Opo-opo's Fury" },
-            { key: "range2", name: "Raptor's Fury" },
-            { key: "range3", name: "Coeurl's Fury" }
+            { key: "range1", name: state.range1Name },
+            { key: "range2", name: state.range2Name },
+            { key: "range3", name: state.range3Name }
         ];
         let resourceTypeLowerCase = resourceType.toLowerCase();
         if (resourceTypeLowerCase === "mp") {
@@ -341,6 +387,12 @@ const PerformAbility = function(customEngine) {
                     attributeNameMax: `${ranges[index].key}_max`
                 };
             }
+        } else if (resourceTypeLowerCase === "sen") {
+            return {
+                resourceType: "sen",
+                attributeName: "N/A",
+                attributeNameMax: "N/A"
+            };
         } else {
             let index = resourceNames.findIndex(name => name.toLowerCase() === resourceTypeLowerCase);
             if (index !== -1) {
