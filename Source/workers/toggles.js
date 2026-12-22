@@ -1,5 +1,5 @@
 /*build:remove*/
-/*build:import common/abilitySections.js*/
+/*build:import ../common/abilitySections.js*/
 const togglesImports = {};
 /*build:end*/
 
