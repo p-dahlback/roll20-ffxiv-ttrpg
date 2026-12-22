@@ -69,6 +69,7 @@ const EffectData = function() {
         defenders_boon: { matches: ["dboon", "defender's boon", "defenders boon"], type: "special", maskedType: "augment", specialType: "Defender's Boon", statusType: "Enhancement", name: "Defender's Boon", expiry: "end", duplicate: "block", description: "Increases Defense or Magic Defense by 1. This applies to the lower of the two attributes; if they have the same value, this augmentation has no effect." },
         deflecting_edge: { matches: ["edge", "dedge", "deflecting", "deflecting edge"], type: "special", maskedType: "augment", augmentType: "ability", ability: "parry", specialType: "Deflecting Edge", statusType: "Enhancement", name: "Deflecting Edge", expiry: "end", duplicate: "block", description: "Grants the Parry ability." },
         dot: { matches: ["dot"], type: "dot(x)", maskedType: "dot(x)", statusType: "Enfeeblement", marker: "dot", name: "DOT (X)", expiry: "phase", curable: true, duplicate: "bigger", description: "Damages the character by a given amount at the end of the [Adventurer Step]." },
+        dualcast: { matches: ["dualcast"], type: "special", maskedType: "ready(x)", specialType: "Dualcast", statusType: "Enhancement", name: "Dualcast", removeOnType: "invoked", expiry: "turn", duplicate: "block", description: "Enables the use of Red Magic once this turn." },
         elemental_veil: { matches: ["eveil", "eveil1", "eveili", "eveil 1", "eveil i", "elemental veil", "elementail veil 1", "elemental veil i"], type: "special", maskedType: "augment", specialType: "Elemental Veil", statusType: "Enhancement", name: "Elemental Veil", expiry: "end", duplicate: "block", description: "Reduces the damage taken from abilities of one type chosen from the following list by 1: fire-aspected, ice-aspected, wind-aspected, earth-aspected, lightning-aspected, water-aspected. Choose the type when purchasing this augmentation." },
         elemental_veil_ii: { matches: ["eveil2", "eveilii", "eveil 2", "eveil ii", "elemental veil 2", "elemental veil ii"], type: "special", maskedType: "augment", specialType: "Elemental Veil", statusType: "Enhancement", name: "Elemental Veil II", expiry: "end", duplicate: "block", description: "Reduces the damage taken from abilities of three type chosen from the following list by 1: fire-aspected, ice-aspected, wind-aspected, earth-aspected, lightning-aspected, water-aspected. Choose the type(s) when purchasing this augmentation." },
         emerald: { matches: ["emerald", "em"], type: "special", maskedType: "gem", specialType: "Emerald", name: "Emerald", marker: "emerald", statusType: "Enhancement", expiry: "sourceStart", duplicate: "replace",description: "Your gem abilities become wind-aspected and may target two additional characters within 10 squares of you. Your speed increases by 1." },
@@ -76,10 +77,13 @@ const EffectData = function() {
         feint: { matches: ["feint"], type: "special", maskedType: "ddown", statusType: "Enfeeblement", specialType: "Feint", marker: "feint", name: "Feint", expiry: "turn", description: "Reduces the damage dealt by your abilities." },
         fight_or_flight: { matches: ["fflight", "fight or flight"], type: "special", maskedType: "advantage", specialType: "Fight or Flight", statusType: "Enhancement", name: "Fight or Flight", expiry: "turn", duplicate: "block", description: "Grants one advantage die on your next ability check this turn." },
         flamecast_focus: { matches: ["fcast", "flamecast", "flamecast focus"], type: "special", maskedType: "augment", augmentType: "ability", ability: "fire", specialType: "Flamecast Focus", statusType: "Enhancement", name: "Flamecast Focus", expiry: "end", duplicate: "block", description: "Grants the Fire ability." },
+        fugetsu: { matches: ["fugetsu"], type: "special", maskedType: "pdps(x)", specialType: "Fugetsu", statusType: "Enhancement", name: "Fugetsu", expiry: "phase", duplicate: "block", description: "Your primary abilities deal additional damage." },
+        fuka: { matches: ["fuka"], type: "special", specialType: "Fuka", statusType: "Enhancement", name: "Fuka", expiry: "phase", duplicate: "block", description: "You may use Noto as a free action once per turn." },
         hawks_eye: { matches: ["hawk", "hawke", "heye", "hawkeye", "hawk's eye", "hawks eye"], type: "special", maskedType: "ready(x)", specialType: "Hawk's Eye", statusType: "Enhancement", name: "Hawk's Eye", expiry: "use", duplicate: "block", description: "While under the effect of Hawk's Eye, you ignore the penalty incurred on ability checks made while Blinded." },
         heal: { matches: ["heal"], type: "special", specialType: "Heal(X)", statusType: "Enhancement", name: "Heal (X)", expiry: "ephemeral" },
         heavy: { matches: ["heavy"], type: "heavy", maskedType: "heavy", statusType: "Enfeeblement", marker: "heavy", name: "Heavy", expiry: "turn", curable: true, duplicate: "block", description: "Your Speed is halved (rounded up) and cannot be affected by effects which would add to their Speed.\n\nAbility checks targeting you automatically result in direct hits." },
         hidden: { matches: ["hidden", "hide"], type: "special", specialType: "Hidden", statusType: "Enhancement", name: "Hidden", expiry: "damage", duplicate: "block", description: "Receive one advantage die on your ability checks. Hidden is removed when you take or deal damage or perform a primary or secondary action." },
+        higanbana: { matches: ["higanbana"], type: "special", maskedType: "dot(x)", specialType: "Higanbana", statusType: "Enfeeblement", marker: "higanbana", name: "Higanbana", expiry: "phase", curable: true, duplicate: "bigger", description: "Damages the character by a given amount at the end of the [Adventurer Step]." },
         icecast_focus: { matches: ["icast", "icecast", "icecast focus"], type: "special", maskedType: "augment", augmentType: "ability", ability: "ice", specialType: "Icecast Focus", statusType: "Enhancement", name: "Icecast Focus", expiry: "end", duplicate: "block", description: "Grants the Ice ability." },
         improved_padding: { matches: ["ipad", "ipadding", "improved padding"], type: "special", maskedType: "augment", specialType: "Improved Padding", statusType: "Enhancement", name: "Improved Padding", expiry: "end", duplicate: "block", description: "Grants a barrier of 1 HP at the start of the [Adventurer Step]." },
         knocked_out: { matches: ["ko", "kout", "knocked", "knocked out"], type: "knocked_out", maskedType: "knocked_out", name: "Knocked Out", statusType: "Enfeeblement", marker: "ko", expiry: "rest", duplicate: "block", description: "A character that has been Knocked Out is unconscious and cannot perceive their surroundings. They cannot use abilities or perform other actions during their turn.\n\nThey are treated as both Prone and Stunned.\n\nThey cannot recover HP or MP.\n\nKnocked Out can only be removed by effects that specifically remove it.\n\nA character that has been knocked out has all enhancements and enfeeblements removed. They cannot be granted any enhancements or afflicted with further enfeeblements other than Comatose." },
@@ -95,6 +99,7 @@ const EffectData = function() {
         mug: { matches: ["mug", "mugging"], type: "special", maskedType: "matched", matchingType: "mugged", specialType: "Mug", name: "Mug", statusType: "Enhancement", expiry: "start", duplicate: "block", description: "Increases the damage the target takes from abilities by 1." },
         mugged: { matches: ["mugged"], type: "special", specialType: "Mugged", name: "Mugged", marker: "mugged", statusType: "Enfeeblement", expiry: "sourceStart", description: "Increases the damage you take from abilities by 1 until the character who inflicted this status starts their next turn." },
         ninjutsu_cooldown: { matches: ["ninjutsu cooldown", "ncooldown", "ninjutsu"], type: "special", specialType: "Ninjutsu Cooldown", name: "Ninjutsu Cooldown", statusType: "Enhancement", expiry: "turn2", duplicate: "replace", description: "You cannot use Ninjutsu abilities. Ninjutsu Cooldown cannot be removed by effects that remove enfeeblements." },
+        noto: { matches: ["noto"], type: "special", maskedType: "attribute(x)", specialType: "Noto", statusType: "Enhancement", name: "Noto", expiry: "use", removeOnType: "katana", description: "While under the effect of Noto, your Vigilance increases and you receive one advantage die on your ability checks for katana abilities. Noto is removed when you use a katana ability or unsheath your weapon." },
         opo_opo_form: { matches: ["opo-opo form", "opo", "opo form", "opo opo form", "oform", "monk1", "m1"], type: "special", maskedType: "ready(x)", specialType: "Opo-Opo Form", statusType: "Enhancement", name: "Opo-Opo Form", expiry: "turn2", duplicate: "replace", description: "Enhances Bootshine and Dragon Kick." },
         overheated: { matches: ["overheated", "overheat", "heat"], type: "special", specialType: "Overheated", name: "Overheated", statusType: "Enhancement", expiry: "start", duplicate: "block", description: "While under the effect of Overheated, use the lower of the target's Defense or Magic Defense as the CR for your ability checks." },
         paralyzed: { matches: ["paralysis", "paralyze", "paralyzed"], type: "paralyzed", maskedType: "paralyzed", statusType: "Enfeeblement", marker: "paralyzed", name: "Paralyzed", expiry: "turn", curable: true, duplicate: "block", description: "If you use a Primary ability and roll a 5 or lower for its ability check, Paralysis interrupts the ability, negating it completely. Do not resolve any of its effects or spend any resources." },
@@ -103,7 +108,7 @@ const EffectData = function() {
         power_surge: { matches: ["power surge", "psurge"], type: "special", maskedType: "dps(x)", specialType: "Power Surge", name: "Power Surge", statusType: "Enhancement", expiry: "phase", duplicate: "bigger", description: "Your abilities deal additional damage." },
         precision_opener: { matches: ["popener", "precision opener"], type: "special", maskedType: "augment", specialType: "Precision Opener", statusType: "Enhancement", name: "Precision Opener", expiry: "end", duplicate: "block", description: "Grants one advantage die on the first ability check this character makes during their first turn of an encounter." },
         prone: { matches: ["prone"], type: "prone", maskedType: "prone", statusType: "Enfeeblement", marker: "prone", name: "Prone", expiry: "encounter", curable: true, duplicate: "block", description: "You cannot take standard movement action on you turn unless you spend half your Speed (rounded up) to get back on your feet.\n\nProne characters incur a -2 penalty on all checks.\n\nCharacters targeting you receive one advantage die when making an ability check." },
-        raging_strikes: { matches: ["rstrikes", "raging strikes"], type: "special", maskedType: "dps(x)", specialType: "Raging Strikes", statusType: "Enhancement", name: "Raging Strikes", expiry: "turn", duplicate: "block", description: "Your primary abilities deal an additional 2 damage until the end of this turn." },
+        raging_strikes: { matches: ["rstrikes", "raging strikes"], type: "special", maskedType: "pdps(x)", specialType: "Raging Strikes", statusType: "Enhancement", name: "Raging Strikes", expiry: "turn", duplicate: "block", description: "Your primary abilities deal an additional 2 damage until the end of this turn." },
         raise: { matches: ["raise", "ascend" ], type: "special", specialType: "Raise", statusType: "Enhancement", name: "Raise", expiry: "ephemeral" },
         rampart: { matches: ["rampart"], type: "special", maskedType: "defense(x)", specialType: "Rampart", statusType: "Enhancement", name: "Rampart", expiry: "start", duplicate: "block", description: "Reduces the damage you take from abilities by 2 until the start of your next turn." },
         raptor_form: { matches: ["raptor form", "raptor", "rform", "monk2", "m2"], type: "special", maskedType: "ready(x)", specialType: "Raptor Form", statusType: "Enhancement", name: "Raptor Form", expiry: "turn2", duplicate: "replace", description: "Enables you to perform True Strike, Twin Snakes or Four-Point Fury." },
@@ -130,6 +135,8 @@ const EffectData = function() {
         topaz: { matches: ["topaz"], type: "special", maskedType: "gem", specialType: "Topaz", name: "Topaz", statusType: "Enhancement", expiry: "sourceStart", duplicate: "replace", description: "Your gem abilities become earth-aspected and deal an additional 2 damage. You take 1 less damage from abilities." },
         umbral_ice: { matches: ["uice", "umbral ice"], type: "special", specialType: "Umbral Ice", statusType: "Enhancement", name: "Umbral Ice", expiry: "turn2", duplicate: "replace", description: "While under the effect of Umbral Ice, your ice-aspected abilities restore 5 MP each time they deal damage.\n\nUmbral Ice is removed when you are granted Astral Fire or, if the effect is not renewed, at the end of your next turn." },
         venomous_bite: { matches: ["venom", "vbite", "wbite", "windbite", "venomous bite"], type: "special", specialType: "Venomous Bite", maskedType:"dot(x)", marker: "venomous-bite", statusType: "enfeeblement", name: "Venomous Bite", expiry: "phase", curable: true, duplicate: "bigger", description: "Damages the character by a given amount at the end of the [Adventurer Step]." },
+        verfire_ready: { matches: ["vfire, verfire", "verfire ready"], type: "special", maskedType: "ready(x)", specialType: "Verfire Ready", statusType: "Enhancement", name: "Verfire Ready", expiry: "use", duplicate: "block", description: "Enables one use of Verfire." },
+        verstone_ready: { matches: ["vstone, verstone", "verstone ready"], type: "special", maskedType: "ready(x)", specialType: "Verstone Ready", statusType: "Enhancement", name: "Verstone Ready", expiry: "use", duplicate: "block", description: "Enables one use of Verstone." },
         warding_talisman: { matches: ["ward", "talisman", "wtalisman", "warding talisman"], type: "special", maskedType: "item", augmentType: "ability", ability: "protective_ward", specialType: "Warding Talisman", statusType: "Enhancement", name: "Warding Talisman", expiry: "permanent", duplicate: "allow", description: "When this item is obtained, the GM chooses a specific enemy or character classification. So long as the owner possesses this item, grants the Protective Ward ability. This ability can only be used once, after which the talisman loses its power and has no further effect." },
         weak: { matches: ["weak", "weakness"], type: "weak", maskedType: "weak", name: "Weak", statusType: "Enfeeblement", marker: "weak", expiry: "rest", duplicate: "block", description: "A Weakened character incurs a -2 penalty on all checks. If you are afflicted with Weakness from another effect, you are instead afflicted with Brink of Death.\n\nWeakness can only be removed by completing a rest or by effects that specifically remove it." },
         well_fed: { matches: ["food", "fed", "well fed"], type: "well_fed", maskedType: "well_fed", name: "Well Fed", statusType: "Enhancement", expiry: "encounter", duplicate: "replace", description: "" }
@@ -246,7 +253,7 @@ const EffectUtilities = function() {
             return "";
         }
         return name
-            .replaceAll(/(\([-|\s\w]+\))|(\[[-+><=\w]+\])|'/g, "")
+            .replaceAll(/(\([-|\s\w]+\))|(\[[-%+><=\w]+\])|'/g, "")
             .replaceAll(/[ -]/g, "_")
             .trim().toLowerCase();
     };
@@ -312,10 +319,14 @@ const EffectUtilities = function() {
                     break;
                 case "ddown(x)":
                 case "dps(x)":
+                case "pdps(x)":
                     result.dpsChanges.push(effect);
                     break;
                 case "dreroll":
                     result.damageRerolls.push(effect.data.name);
+                    break;
+                case "dualcast":
+                    result.readyEffects.push(effect);
                     break;
                 case "gem":
                     result.gemEffect = effect;
@@ -347,6 +358,7 @@ const EffectUtilities = function() {
                     case "opo-opo form":
                     case "raptor form":
                         result.monkForm = effect;
+                        result.typeForAdvantage = "Physical";
                         break;
                     case "hawk's eye":
                         result.hawksEye = effect;
@@ -355,6 +367,11 @@ const EffectUtilities = function() {
                         result.abilityAdvantages.push(effect);
                         result.expireOnPrimaryUse.push(effect);
                         result.expireOnSecondaryUse.push(effect);
+                        break;
+                    case "noto":
+                        result.typeForAdvantage = "Katana";
+                        // Noto expires on usage of some abilities, just like an X Ready effect
+                        result.readyEffects.push(effect);
                         break;
                     case "overheated":
                         result.notifyProcs.push("Overheated proc: Target the lowest CR");
@@ -1064,9 +1081,9 @@ const PerformAbility = function(customEngine) {
             resource: values.resource, resourceValue: values.resourceValue, resourceValue_max: values.resourceValue_max,
             resource2: values.resource2, resource2Value: values.resource2Value, resource2Value_max: values.resource2Value_max,
             resource3: values.resource3, resource3Value: values.resource3Value, resource3Value_max: values.resource3Value_max,
-            range1: values.range1, range1_max: values.range1_max,
-            range2: values.range2, range2_max: values.range2_max,
-            range3: values.range3, range3_max: values.range3_max,
+            range1: values.range1, range1_max: values.range1_max, range1Name: values.range1Name,
+            range2: values.range2, range2_max: values.range2_max, range2Name: values.range2Name,
+            range3: values.range3, range3_max: values.range3_max, range3Name: values.range3Name,
             uses: uses, usesMax: usesMax, abilityPath: abilityPath
         };
         state[`${abilityPath}_uses`] = uses;
@@ -1120,25 +1137,32 @@ const PerformAbility = function(customEngine) {
                 summary: ""
             };
         }
-        let specification = this.resourceSpecification(damageRoll.resource, state);
-        if (!specification) {
-            return {
-                success: false,
-                state: state,
-                summary: `Couldn't parse resource ${damageRoll.resource}`
-            };
-        }
-        this.engine().logd("Spending resources");
-        let previousValue = state[specification.attributeName];
-        let result = this.spendResource(damageRoll.cost, specification, state);
-        var modifiedState = result.state;
-        if (result.success) {
-            modifiedState.didSpendAllMp = specification.resourceType === "MP" && damageRoll.cost == previousValue;
+        let costTypes = damageRoll.resource.split(",").map(costType => costType.trim());
+        var aggregatedResult = true;
+        var summaries = [];
+        for (let costType of costTypes) {
+            let specification = this.resourceSpecification(costType, state);
+            if (!specification) {
+                return {
+                    success: false,
+                    state: state,
+                    summary: `Couldn't parse resource ${damageRoll.resource}`
+                };
+            }
+            this.engine().logd("Spending " + costType);
+            let previousValue = state[specification.attributeName];
+            let result = this.spendResource(damageRoll, specification, state);
+            var modifiedState = result.state;
+            if (result.success) {
+                modifiedState.didSpendAllMp = specification.resourceType === "MP" && damageRoll.cost == previousValue;
+            }
+            aggregatedResult = aggregatedResult && result.success;
+            summaries.push(result.summary);
         }
         return {
-            success: result.success,
+            success: aggregatedResult,
             state: modifiedState,
-            summary: result.summary
+            summary: summaries.join(", ")
         };
     };
     //#endregion
@@ -1159,7 +1183,7 @@ const PerformAbility = function(customEngine) {
             attributeName: `${state.abilityPath}_uses`,
             attributeNameMax: `${state.abilityPath}_uses_max`
         };
-        let result = this.spendResource(1, specification, state);
+        let result = this.spendResource({ cost: 1, spendAll: false}, specification, state);
         var modifiedState = result.state;
 
         if (!result.success && damageRoll.cost > 0) {
@@ -1284,7 +1308,8 @@ const PerformAbility = function(customEngine) {
     //#endregion
 
     //#region Helpers
-    this.spendResource = function(cost, specification, state) {
+    this.spendResource = function(roll, specification, state) {
+        var cost = roll.cost;
         if (state.isGeneric) {
             return { 
                 state: state, 
@@ -1299,6 +1324,16 @@ const PerformAbility = function(customEngine) {
                 summary: `Unable to expend ability cost - resource was not defined`
             };
         }
+
+        // Sen are always all spent at once
+        if (specification.resourceType == "sen") {
+            return this.spendSen(state);
+        }
+
+        if (roll.spendAll) {
+            cost = state[specification.attributeName];
+        }
+
         if (cost <= 0) {
             return {
                 state: state,
@@ -1341,6 +1376,34 @@ const PerformAbility = function(customEngine) {
         }
     };
 
+    this.spendSen = function(state) {
+        if (state.range1 <= 0 && state.range2 <= 0 && state.range3 <= 0) {
+            return {
+                state: state,
+                success: false,
+                summary: `No Sen available to spend.`
+            };
+        }
+
+        var modifiedState = state;
+        var attributes = {};
+        attributes["range1"] = 0;
+        attributes["range2"] = 0;
+        attributes["range3"] = 0;
+        modifiedState["range1"] = 0;
+        modifiedState["range2"] = 0;
+        modifiedState["range3"] = 0;
+        this.engine().set(attributes);
+
+        const resultString = `Spent All Sen`;
+        this.engine().logd(resultString);
+        return {
+            state: modifiedState,
+            success: true,
+            summary: resultString
+        };
+    };
+
     this.resourceSpecification = function(resourceType, state) {
         if (!resourceType) {
             return null;
@@ -1348,9 +1411,9 @@ const PerformAbility = function(customEngine) {
 
         const resourceNames = [state.resource, state.resource2, state.resource3].filter(name => name);
         const ranges = [
-            { key: "range1", name: "Opo-opo's Fury" },
-            { key: "range2", name: "Raptor's Fury" },
-            { key: "range3", name: "Coeurl's Fury" }
+            { key: "range1", name: state.range1Name },
+            { key: "range2", name: state.range2Name },
+            { key: "range3", name: state.range3Name }
         ];
         let resourceTypeLowerCase = resourceType.toLowerCase();
         if (resourceTypeLowerCase === "mp") {
@@ -1374,6 +1437,12 @@ const PerformAbility = function(customEngine) {
                     attributeNameMax: `${ranges[index].key}_max`
                 };
             }
+        } else if (resourceTypeLowerCase === "sen") {
+            return {
+                resourceType: "sen",
+                attributeName: "N/A",
+                attributeNameMax: "N/A"
+            };
         } else {
             let index = resourceNames.findIndex(name => name.toLowerCase() === resourceTypeLowerCase);
             if (index !== -1) {
@@ -1610,6 +1679,10 @@ const AddEffects = function(customEngine, customRemove, customRest) {
                 }
             }
 
+            if (value) {
+                value = value.replace("|", ",");
+            }
+
             let initValues = {
                 id: this.engine().generateId(),
                 type: data.type,
@@ -1668,10 +1741,12 @@ const AddEffects = function(customEngine, customRemove, customRest) {
         };
     };
 
-    this.resolveAttributes = function(id, effectName, value) {
+    this.resolveAttributes = function(id, effect, value) {
+        let effectName = effect.adjustedName;
         this.engine().logd("Resolving attributes " + effectName);
-        switch (effectName) {
-            case "attribute": {
+        switch (effect.data.maskedType || effectName) {
+            case "attribute":
+            case "attribute(x)": {
                 this.engine().logd("Resolving attributes for attribute(x)");
                 if (!value) {
                     // Unable to deal with this until value has been set
@@ -1933,7 +2008,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
         let skip = effect.data.expiry === "ephemeral";
 
         this.resolveAbilities(effect.adjustedName);
-        this.resolveAttributes(id, effect.adjustedName, value);
+        this.resolveAttributes(id, effect, value);
         switch (effect.adjustedName) {
             case "astral_fire": {
                 // Clear MP recovery
@@ -1982,7 +2057,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
                 break;
             }
             case "consume": {
-                let specification = value.split("|");
+                let specification = value.split(",");
                 let item = specification[0].trim();
                 var effectValue = "";
                 if (specification.length > 1) {
@@ -2219,12 +2294,12 @@ const AddEffects = function(customEngine, customRemove, customRest) {
             return true;
         }
 
-        let conditionMatch = effect.specification.match(/\[([-+><=\w]+)\]/);
+        let conditionMatch = effect.specification.match(/\[([-%+><=\w]+)\]/);
         if (!conditionMatch || conditionMatch.length < 2) {
             return true;
         }
 
-        let operator = conditionMatch[1].match(/[><=]+/)[0];
+        let operator = conditionMatch[1].match(/[%><=]+/)[0];
         let operands = conditionMatch[1].split(operator);
         var value;
         if (operands[0].toLowerCase() == "d") {
@@ -2248,6 +2323,8 @@ const AddEffects = function(customEngine, customRemove, customRest) {
             case "=":
             case "==":
                 return value == compareTo;
+            case "%":
+                return value % 2 == compareTo;
             default:
                 this.engine().logi("Unrecognized operator " + operator);
                 return false;
@@ -2380,7 +2457,7 @@ const RemoveEffects = function(customEngine) {
 
     this.consumeEffect = function (effect) {
         this.engine().logd("Consuming effect " + JSON.stringify(effect));
-        this.engine().remove(effect);
+        this.remove(effect);
 
         let effectName = effect.specialType || effectData.effects[effect.type.replace("(x)", "")].name;
         return `Consumed ${(effectName.replace("(X)", effect.value))}`;
@@ -2388,18 +2465,27 @@ const RemoveEffects = function(customEngine) {
 
     this.shouldConsumeReadyEffect = function(damageRoll, effect) {
         let isReadyType = effect.type === "ready(x)" || effect.data.maskedType === "ready(x)";
-        if (!isReadyType) {
+        let removeOnType = effect.data.removeOnType;
+        if (!isReadyType && !removeOnType) {
             return false;
         }
         let specialType = effect.specialType.toLowerCase();
         let normalizedName = damageRoll.title.toLowerCase();
         let normalizedCondition = damageRoll.condition.toLowerCase();
+        let normalizedType = damageRoll.type.toLowerCase();
         let value = (effect.value ?? "").toLowerCase();
         
-        return specialType.includes(normalizedName) ||
-               normalizedCondition.includes(specialType) ||
-               (isReadyType && value === normalizedName) ||
-               (isReadyType && value && normalizedCondition.includes(value));
+        if (removeOnType && normalizedType.includes(removeOnType)) {
+            return true;
+        }
+
+        if (isReadyType) {
+            return specialType.includes(normalizedName) ||
+                normalizedCondition.includes(specialType) ||
+                value === normalizedName ||
+                (value && normalizedCondition.includes(value));
+        }
+        return false;
     };
 
     this.resetSpecialEffects = function(name) {
@@ -2605,6 +2691,7 @@ const AddEffectParser = function(msg) {
             effect.statusType = data.statusType;
             effect.description = data.description;
             effect.expiry = data.expiry;
+            effect.removeOnType = data.removeOnType;
             effects.push(effect);
         }
         return {
