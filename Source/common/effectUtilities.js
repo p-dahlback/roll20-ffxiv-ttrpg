@@ -76,6 +76,7 @@ const EffectUtilities = function() {
                     break;
                 case "ddown(x)":
                 case "dps(x)":
+                case "pdps(x)":
                     result.dpsChanges.push(effect);
                     break;
                 case "dreroll":

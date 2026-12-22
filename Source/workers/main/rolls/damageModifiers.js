@@ -33,7 +33,7 @@ const DamageModifiers = function() {
 
         if (effects.dpsChanges && modifiedRoll.damageType === "Damage") {
             for (let effect of effects.dpsChanges) {
-                if (effect.data.name == "Raging Strikes" && !modifiedRoll.type.includes("Primary")) {
+                if (effect.data.maskedType == "pdps(x)" && !modifiedRoll.type.includes("Primary")) {
                     // This effect only applies to primary abilities
                     continue;
                 }
