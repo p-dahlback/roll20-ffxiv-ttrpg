@@ -87,7 +87,7 @@ const PerformAbility = function(customEngine) {
                 summary: ""
             };
         }
-        let costTypes = damageRoll.resource.split(",");
+        let costTypes = damageRoll.resource.split(",").map(costType => costType.trim());
         var aggregatedResult = true;
         var summaries = [];
         for (let costType of costTypes) {

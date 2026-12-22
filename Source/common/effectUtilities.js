@@ -10,7 +10,7 @@ const EffectUtilities = function() {
             return "";
         }
         return name
-            .replaceAll(/(\([-|\s\w]+\))|(\[[-+><=\w]+\])|'/g, "")
+            .replaceAll(/(\([-|\s\w]+\))|(\[[-%+><=\w]+\])|'/g, "")
             .replaceAll(/[ -]/g, "_")
             .trim().toLowerCase();
     };
@@ -81,6 +81,9 @@ const EffectUtilities = function() {
                     break;
                 case "dreroll":
                     result.damageRerolls.push(effect.data.name);
+                    break;
+                case "dualcast":
+                    result.readyEffects.push(effect);
                     break;
                 case "gem":
                     result.gemEffect = effect;

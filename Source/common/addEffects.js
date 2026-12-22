@@ -695,12 +695,12 @@ const AddEffects = function(customEngine, customRemove, customRest) {
             return true;
         }
 
-        let conditionMatch = effect.specification.match(/\[([-+><=\w]+)\]/);
+        let conditionMatch = effect.specification.match(/\[([-%+><=\w]+)\]/);
         if (!conditionMatch || conditionMatch.length < 2) {
             return true;
         }
 
-        let operator = conditionMatch[1].match(/[><=]+/)[0];
+        let operator = conditionMatch[1].match(/[%><=]+/)[0];
         let operands = conditionMatch[1].split(operator);
         var value;
         if (operands[0].toLowerCase() == "d") {
@@ -724,6 +724,8 @@ const AddEffects = function(customEngine, customRemove, customRest) {
             case "=":
             case "==":
                 return value == compareTo;
+            case "%":
+                return value % 2 == compareTo;
             default:
                 this.engine().logi("Unrecognized operator " + operator);
                 return false;
