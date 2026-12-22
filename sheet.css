@@ -977,12 +977,13 @@ body.sheet-darkmode > .ui-dialog .sheetform {
   width: 115px;
 }
 
-.ui-dialog .charsheet .resourceSwitch:not(:placeholder-shown) ~ .resource,
-.ui-dialog .charsheet .resourceSwitch:not(:placeholder-shown) ~ .resource,
 .ui-dialog .charsheet .resourceSwitch:not(:placeholder-shown) ~ .resource {
   display: inline-block;
 }
 
+.ui-dialog .charsheet .resourceSwitch[value="none"] ~ .resource-point.ranges.resource {
+  display: none;
+}
 .ui-dialog .charsheet input.doubleResourceSwitch[value="none"] ~ .resource-point.single-resource {
   display: grid;
 }
@@ -990,10 +991,16 @@ body.sheet-darkmode > .ui-dialog .sheetform {
   display: none;
 }
 
-.ui-dialog .charsheet input.monkResourceSwitch[value="MNK"] ~ .monk-resource {
+.ui-dialog .charsheet .rangeSwitch[value="1"] ~ input.radiobox.range2 {
+  display: none;
+}
+
+.ui-dialog .charsheet input.monkResourceSwitch[value="MNK"] ~ .monk-resource,
+.ui-dialog .charsheet input.monkResourceSwitch[value="SAM"] ~ .monk-resource {
   display: inline-block;
 }
-.ui-dialog .charsheet input.monkResourceSwitch[value="MNK"] ~ .regular-resource {
+.ui-dialog .charsheet input.monkResourceSwitch[value="MNK"] ~ .regular-resource,
+.ui-dialog .charsheet input.monkResourceSwitch[value="SAM"] ~ .regular-resource {
   display: none;
 }
 
@@ -1010,7 +1017,8 @@ body.sheet-darkmode > .ui-dialog .sheetform {
   font-size: 2.2rem;
 }
 
-.ui-dialog .charsheet .resource-point.ranges {
+.ui-dialog .charsheet .resource-point.ranges,
+.ui-dialog .charsheet .resource-point.ranges.resource {
   display: grid;
   grid-template-columns: 60px 1fr;
   gap: 2px;

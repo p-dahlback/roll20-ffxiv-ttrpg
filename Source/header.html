@@ -94,7 +94,8 @@
                     <input class="stat max" name="attr_magicPoints_max" type="number" min="0" value="5">
                 </div>
                 <div class="horizontal">
-                    <div class="resource-point ranges compressed">
+                    <input type="hidden" class="resourceSwitch" name="attr_resource" placeholder="placeholder" />
+                    <div class="resource-point ranges resource compressed">
                         <input type="hidden" class="bestialSwitch" name="attr_hasBestial" placeholder="placeholder" />
                         <input type="hidden" class="nadiSwitch" name="attr_hasNadi" placeholder="placeholder" />
                         <span class="text header large" style="width: 1em" name="attr_resource"></span>
@@ -135,9 +136,10 @@
                         
                         <span class="text header large" name="attr_range3Name"></span>
                         <div class="radiocontainer">
+                            <input type="hidden" class="rangeSwitch" name="attr_range3_max" placeholder="placeholder" />
                             <input class="radiobox transparent" type="checkbox" name="attr_range3" value="0">
                             <input class="radiobox" type="checkbox" name="attr_range3" value="1">
-                            <input class="radiobox" type="checkbox" name="attr_range3" value="2">
+                            <input class="radiobox range2" type="checkbox" name="attr_range3" value="2">
                         </div>
                     </div>
                 </div>
