@@ -410,7 +410,7 @@ const AbilityRolls = function() {
                         for (let i = 0; i < sectionIds.length; i++) {
                             const sectionId = sectionIds[i];
                             const attribute = attributes[i];
-                            if (values[attribute].trim().toLowerCase().contains(abilityName)) {
+                            if (values[attribute].trim().toLowerCase().includes(abilityName)) {
                                 const triggerEvent = {
                                     sourceAttribute: `${sectionId}_runcomboFrom_${rowId}`
                                 };
