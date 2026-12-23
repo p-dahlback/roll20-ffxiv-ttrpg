@@ -33,14 +33,32 @@ const SheetImport = function() {
             attributes = this.applyItems(sheet, attributes);
             attributes = this.applyAbilities(sheet, attributes, null);
             attributes.import = "";
+            attributes.importJob = "";
             attributes.export = "";
             
             setAttrs(attributes);
         });
     };
 
-    this.importJob = function(sheet) {
+    this.importJob = function(text) {
         engine.logd("Importing Job Sheet");
+        let sheet;
+        try {
+            sheet = JSON.parse(text);
+        } catch {
+            setAttrs({
+                importJob: "Invalid format, cannot import"
+            });
+            return;
+        }
+        if (!sheet.base) {
+            engine.logd("No detectable base attributes in import; aborting");
+            return;
+        }
+        this.importJobFromObject(sheet);
+    };
+
+    this.importJobFromObject = function(sheet) {
         sheetReset.clearAllAbilitiesAndEffects(() => {
             engine.logd("Clear complete; initializing sheet");
             var attributes = {
@@ -62,6 +80,9 @@ const SheetImport = function() {
             attributes = this.applyAbilities(sheet, attributes, {
                 repeatingOverride: "auto"
             });
+            attributes.import = "";
+            attributes.importJob = "";
+            attributes.export = "";
             setAttrs(attributes);
         });
     };

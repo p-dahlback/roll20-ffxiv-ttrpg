@@ -24,7 +24,16 @@ on("clicked:applyJob", () => {
                 return;
             }
         }
-        imports.sheetImport.importJob(sheet);
+        imports.sheetImport.importJobFromObject(sheet);
+    });
+});
+
+on("clicked:importJob", () => {
+    getAttrs(["importJob"], values => {
+        if (!values.importJob) {
+            return;
+        }
+        imports.sheetImport.importJob(values.importJob);
     });
 });
 
