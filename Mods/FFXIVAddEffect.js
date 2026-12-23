@@ -2296,7 +2296,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
                             summaries.push(`Added a ${remainder} HP barrier`);
                         }
                         this.engine().set({
-                            hitPoints: hitPointsToAdd + state.hitPoints,
+                            hitPoints: hitPointsToAdd + parseInt(state.hitPoints),
                             barrierPoints: barrierPoints,
                             barrierPoints_max: barrierPoints
                         });
