@@ -357,7 +357,7 @@ const AbilityRolls = function() {
                     proc: fullSummary,
                     damage: computedResults.rolls[0],
                     directHit: computedResults.rolls[1],
-                    total: modifiedRoll.totalTitle() ? computedResults.total : ""
+                    total: modifiedRoll.totalTitle() ? Math.max(computedResults.total, 0) : ""
                 }
             );
         });
