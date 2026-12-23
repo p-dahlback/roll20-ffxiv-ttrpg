@@ -43,7 +43,7 @@ const EffectData = function() {
         aetherial_focus: { matches: ["afocus", "aetherial focus"], type: "special", maskedType: "augment", specialType: "Aetherial Focus", statusType: "Enhancement", name: "Aetherial Focus", expiry: "end", duplicate: "block", description: "Begin encounters with X MP. This effect does not increase Max MP." },
         addle: { matches: ["addle"], type: "special", maskedType: "ddown", statusType: "Enfeeblement", specialType: "Addle", marker: "addle", name: "Addle", expiry: "turn", description: "Reduces the damage dealt by your abilities." },
         advantage: { matches: ["adv", "advantage"], type: "advantage", maskedType: "advantage", statusType: "Enhancement", name: "Advantage", expiry: "use", description: "Provides an advantage die that can be used once for any ability roll." },
-        arms_length: { matches: ["armslength", "arm's length", "arms length", "alength"], type: "special", specialType: "Arm's Length", statusType: "Enhancement", name: "Arm's Length", expiry: "turn", description: "Ignore all movement effects until the end of this turn." },
+        arms_length: { matches: ["armslength", "arm's length", "arms length", "alength"], type: "special", specialType: "Arm's Length", statusType: "Enhancement", name: "Arm's Length", expiry: "turn", duplicate: "block", description: "Ignore all movement effects until the end of this turn." },
         astral_fire: { matches: ["afire", "astralf", "astral fire"], type: "special", specialType: "Astral Fire", statusType: "Enhancement", name: "Astral Fire", expiry: "turn2", duplicate: "replace", description: "While under the effect of Astral Fire your fire-aspected abilities deal an additional 1d6 damage* and you do not recover MP at the end of the [Adventurer Step].\n\nAstral Fire is removed when you are granted Umbral Ice or, if the effect is not renewed, at the end of your next turn. \n\n*After attaining level 50, this damage increases to 2d6." },
         attribute: { matches: ["attr", "attribute"], type: "attribute(x)", maskedType: "attribute(x)", statusType: "Enhancement", name: "Attribute Up (X)", expiry: "turn", description: "Improves the given attribute by a set value." },
         barrier: { matches: ["barrier"], type: "special", specialType: "Barrier(X)", statusType: "Enhancement", name: "Barrier (X)", expiry: "ephemeral" },
@@ -74,6 +74,7 @@ const EffectData = function() {
         elemental_veil: { matches: ["eveil", "eveil1", "eveili", "eveil 1", "eveil i", "elemental veil", "elementail veil 1", "elemental veil i"], type: "special", maskedType: "augment", specialType: "Elemental Veil", statusType: "Enhancement", name: "Elemental Veil", expiry: "end", duplicate: "block", description: "Reduces the damage taken from abilities of one type chosen from the following list by 1: fire-aspected, ice-aspected, wind-aspected, earth-aspected, lightning-aspected, water-aspected. Choose the type when purchasing this augmentation." },
         elemental_veil_ii: { matches: ["eveil2", "eveilii", "eveil 2", "eveil ii", "elemental veil 2", "elemental veil ii"], type: "special", maskedType: "augment", specialType: "Elemental Veil", statusType: "Enhancement", name: "Elemental Veil II", expiry: "end", duplicate: "block", description: "Reduces the damage taken from abilities of three type chosen from the following list by 1: fire-aspected, ice-aspected, wind-aspected, earth-aspected, lightning-aspected, water-aspected. Choose the type(s) when purchasing this augmentation." },
         emerald: { matches: ["emerald", "em"], type: "special", maskedType: "gem", specialType: "Emerald", name: "Emerald", marker: "emerald", statusType: "Enhancement", expiry: "sourceStart", duplicate: "replace",description: "Your gem abilities become wind-aspected and may target two additional characters within 10 squares of you. Your speed increases by 1." },
+        enhanced_benefic_ii: { matches: ["enhanced benefic", "enhanced benefic ii", "enhanced benefic 2", "benefic", "benefic2", "benefic ii"], type: "special", specialType: "Enhanced Benefic II", maskedType: "enhanced(x)", statusType: "Enhancement", name: "Enhanced Benefic II", expiry: "phase", duplicate: "block", description: "The next Benefic II you use this phase automatically scores a critical." },
         enmity: { matches: ["enmity"], type: "enmity(x)", maskedType: "enmity(x)", statusType: "Enfeeblement", marker: "enmity", name: "Enmity (X)", expiry: "turn", duplicate: "replace", description: "For any ability this character makes that does not target the source of the Enmity effect, a penalty of the given value is applied to the ability roll." },
         feint: { matches: ["feint"], type: "special", maskedType: "ddown", statusType: "Enfeeblement", specialType: "Feint", marker: "feint", name: "Feint", expiry: "turn", description: "Reduces the damage dealt by your abilities." },
         fight_or_flight: { matches: ["fflight", "fight or flight"], type: "special", maskedType: "advantage", specialType: "Fight or Flight", statusType: "Enhancement", name: "Fight or Flight", expiry: "turn", duplicate: "block", description: "Grants one advantage die on your next ability check this turn." },
@@ -115,7 +116,7 @@ const EffectData = function() {
         raptor_form: { matches: ["raptor form", "raptor", "rform", "monk2", "m2"], type: "special", maskedType: "ready(x)", specialType: "Raptor Form", statusType: "Enhancement", name: "Raptor Form", expiry: "turn2", duplicate: "replace", description: "Enables you to perform True Strike, Twin Snakes or Four-Point Fury." },
         ready: { matches: ["ready"], type: "ready(x)", maskedType: "ready(x)", statusType: "Enhancement", name: "(X) Ready", expiry: "use", duplicate: "block", description: "You may use an ability that requires you to be under this enhancement. X Ready is removed after the ability is used." },
         reassemble: { matches: ["reassemble"], type: "special", specialType: "Reassemble", name: "Reassemble", statusType: "Enhancement", expiry: "turn", description: "The next ability you use this turn automatically scores a critical unless it is interrupted or otherwise negated." },
-        regen: { matches: ["regen", "revivify"], type: "regen(x)", maskedType: "regen(x)", statusType: "Enhancement", name: "Regen (X)", expiry: "phase", description: "Restores a given amount of HP at the end of the [Adventurer Step]." },
+        revivify: { matches: ["regen", "revivify"], type: "revivify(x)", maskedType: "revivify(x)", statusType: "Enhancement", name: "Revivify (X)", expiry: "phase", description: "Restores a given amount of HP at the end of the [Adventurer Step]." },
         reprisal: { matches: ["repr", "reprisal"], type: "special", maskedType: "ddown(x)", specialType: "Reprisal", statusType: "Enfeeblement", marker: "reprisal", name: "Reprisal", expiry: "round", duplicate: "block", description: "Reduces the damage you deal with abilities by 2 until the end of this round." },
         rest: { matches: ["rest"], type: "special", specialType: "Rest(X)", name: "Rest (X)", statusType: "Enhancement", expiry: "ephemeral" },
         restore: { matches: ["restore"], type: "restore(x)", maskedType: "restore(x)", statusType: "Enhancement", name: "Restore uses of Y by (X)", expiry: "ephemeral" },
@@ -317,6 +318,9 @@ const EffectUtilities = function() {
                         }
                         result.criticalThreshold -= addedValue;
                     }
+                    break;
+                case "enhanced(x)":
+                    result.readyEffects.push(effect);
                     break;
                 case "ddown(x)":
                 case "dps(x)":
@@ -2382,6 +2386,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
 
     this.effectFromSpecification = function(specification) {
         let adjustedName = effectUtilities.searchableName(specification);
+        this.engine().logd("Adjusted name " + adjustedName);
         let data = effectData.effects[adjustedName];
         return {
             specification: specification,
@@ -2474,7 +2479,8 @@ const RemoveEffects = function(customEngine) {
     };
 
     this.shouldConsumeReadyEffect = function(damageRoll, effect) {
-        let isReadyType = effect.type === "ready(x)" || effect.data.maskedType === "ready(x)";
+        let validTypes = ["ready(x)", "enhanced(x)"];
+        let isReadyType = validTypes.includes(effect.type) || (effect.data.maskedType && validTypes.includes(effect.data.maskedType));
         let removeOnType = effect.data.removeOnType;
         if (!isReadyType && !removeOnType) {
             return false;
@@ -2842,17 +2848,17 @@ const EffectResolver = function(engine, removeEffects, rest, engineFactory) {
 
                 return { state: state, summary: "Executed <b>Precision Opener</b>, +1 advantage die on one ability roll (valid until end of turn)" };
             }
-            case "regen", "regen(x)": {
+            case "revivify", "revivify(x)": {
                 var healing = unpackNaN(state.value);
                 if (healing < 1) {
-                    this.engine.logi("Unable to perform regen(x); no value given");
+                    this.engine.logi("Unable to perform revivify(x); no value given");
                     return [];
                 }
                 let newValue = Math.min(state.hitPoints + healing, state.hitPoints_max);
                 let newState = this.set(state, {
                     hitPoints: newValue
                 });
-                return { state: newState, summary: `Executed <b>Regen (${state.value})</b> (${state.hitPoints} to ${newValue}/${state.hitPoints_max} HP)` };
+                return { state: newState, summary: `Executed <b>Revivify (${state.value})</b> (${state.hitPoints} to ${newValue}/${state.hitPoints_max} HP)` };
             }
             default:
                 this.engine.logi("Unrecognized effect " + JSON.stringify(effect.adjustedName));
@@ -2883,7 +2889,7 @@ const EffectResolver = function(engine, removeEffects, rest, engineFactory) {
                 return expiries.includes("encounterstart");
             case "precision_opener":
                 return expiries.includes("encounterstart");
-            case "regen", "regen(x)":
+            case "revivify", "revivify(x)":
                 return expiries.includes("step");
             default:
                 return false;

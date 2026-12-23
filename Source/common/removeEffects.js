@@ -77,7 +77,8 @@ const RemoveEffects = function(customEngine) {
     };
 
     this.shouldConsumeReadyEffect = function(damageRoll, effect) {
-        let isReadyType = effect.type === "ready(x)" || effect.data.maskedType === "ready(x)";
+        let validTypes = ["ready(x)", "enhanced(x)"];
+        let isReadyType = validTypes.includes(effect.type) || (effect.data.maskedType && validTypes.includes(effect.data.maskedType));
         let removeOnType = effect.data.removeOnType;
         if (!isReadyType && !removeOnType) {
             return false;

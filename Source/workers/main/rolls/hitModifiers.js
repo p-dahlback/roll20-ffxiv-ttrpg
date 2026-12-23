@@ -3,9 +3,15 @@
 /*exported hitModifiers*/
 /*build:end*/
 
+const HitRollState = function(title, type, macro) {
+    this.title = title;
+    this.type = type;
+    this.macro = macro;
+};
+
 const HitModifiers = function() {
 
-    this.applyEffectModifiers = function(effects, rollMacro, rollType) {
+    this.applyEffectModifiers = function(effects, hitRollState) {
         var penalty = 0;
         var hasParalysis = false;
         var criticalUp = 0;
@@ -17,7 +23,7 @@ const HitModifiers = function() {
             if (effect.type == "special") {
                 effectName = effect.specialType.trim().toLowerCase();
             }
-            switch (effectName) {
+            switch (effect.data.maskedType || effectName) {
                 case "blind":
                     blindPenalty = 2;
                     break;
@@ -29,11 +35,16 @@ const HitModifiers = function() {
                         criticalUp += parseInt(effect.value);
                     }
                     break;
+                case "enhanced(x)":
+                    if (effect.value && hitRollState.title.includes(effect.value)) {
+                        criticalUp += 20;
+                    }
+                    break;
                 case "hawk's eye":
                     hasHawksEye = true;
                     break;
                 case "paralyzed":
-                    if (rollType == "primary") {
+                    if (hitRollState.type === "primary") {
                         hasParalysis = true;
                     }
                     break;
@@ -60,7 +71,7 @@ const HitModifiers = function() {
                     break;
             }
         }
-        var updatedMacro = rollMacro;
+        var updatedMacro = hitRollState.macro;
         if (hasParalysis) {
             updatedMacro = updatedMacro.replace(/cs>?20/, "cs>20cf<5[chance of paralysis]");
         }
@@ -139,5 +150,7 @@ const HitModifiers = function() {
 };
 
 const hitModifiers = new HitModifiers();
+
+this.export.HitRollState = HitRollState;
 this.export.HitModifiers = HitModifiers;
 this.export.hitModifiers = hitModifiers;

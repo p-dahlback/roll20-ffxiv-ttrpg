@@ -4,7 +4,7 @@
 const engine = {};
 const addEffects = {}; const removeEffects = {}; const targetEffectResolver = {}; const abilityCombos = {};
 const hitModifiers = {}; const damageModifiers = {}; const rollTemplates = {}; const performAbility = {};
-const EffectState = {}; const AbilityId = {};
+const EffectState = {}; const HitRollState = {}; const AbilityId = {};
 /*build:end*/
 
 const DamageRoll = function({
@@ -190,7 +190,8 @@ const AbilityRolls = function() {
                     if (statValue > 0) {
                         hitDie = `${hitDie} + @{${statType}Display}`;
                     }
-                    hitDie = hitModifiers.applyEffectModifiers(effects, hitDie, section);
+                    let hitDieState = new HitRollState(title, section, hitDie);
+                    hitDie = hitModifiers.applyEffectModifiers(effects, hitDieState);
                     hitDefinition = `[[${hitDie}]]`;
 
                     // Option to improve the hit roll

@@ -74,6 +74,9 @@ const EffectUtilities = function() {
                         result.criticalThreshold -= addedValue;
                     }
                     break;
+                case "enhanced(x)":
+                    result.readyEffects.push(effect);
+                    break;
                 case "ddown(x)":
                 case "dps(x)":
                 case "pdps(x)":

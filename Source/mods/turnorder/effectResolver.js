@@ -215,17 +215,17 @@ const EffectResolver = function(engine, removeEffects, rest, engineFactory) {
 
                 return { state: state, summary: "Executed <b>Precision Opener</b>, +1 advantage die on one ability roll (valid until end of turn)" };
             }
-            case "regen", "regen(x)": {
+            case "revivify", "revivify(x)": {
                 var healing = unpackNaN(state.value);
                 if (healing < 1) {
-                    this.engine.logi("Unable to perform regen(x); no value given");
+                    this.engine.logi("Unable to perform revivify(x); no value given");
                     return [];
                 }
                 let newValue = Math.min(state.hitPoints + healing, state.hitPoints_max);
                 let newState = this.set(state, {
                     hitPoints: newValue
                 });
-                return { state: newState, summary: `Executed <b>Regen (${state.value})</b> (${state.hitPoints} to ${newValue}/${state.hitPoints_max} HP)` };
+                return { state: newState, summary: `Executed <b>Revivify (${state.value})</b> (${state.hitPoints} to ${newValue}/${state.hitPoints_max} HP)` };
             }
             default:
                 this.engine.logi("Unrecognized effect " + JSON.stringify(effect.adjustedName));
@@ -256,7 +256,7 @@ const EffectResolver = function(engine, removeEffects, rest, engineFactory) {
                 return expiries.includes("encounterstart");
             case "precision_opener":
                 return expiries.includes("encounterstart");
-            case "regen", "regen(x)":
+            case "revivify", "revivify(x)":
                 return expiries.includes("step");
             default:
                 return false;
