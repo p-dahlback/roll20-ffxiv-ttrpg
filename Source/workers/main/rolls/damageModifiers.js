@@ -22,6 +22,9 @@ const DamageModifiers = function() {
             modifiedRoll = result.roll;
             adds.push(...result.adds);
             summaries.push(result.summary);
+        } else if (effects.barrage && modifiedRoll.title === "Wide Volley") {
+            let addedDamage = characterLevel >= 60 ? "3d6" : "2d6";
+            adds.push(`${addedDamage}[Barrage]`);
         }
 
         if (modifiedRoll.conditionalValue) {

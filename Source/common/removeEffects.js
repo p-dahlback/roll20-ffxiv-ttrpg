@@ -51,13 +51,18 @@ const RemoveEffects = function(customEngine) {
             summaries.push(...this.consumeEffectsInList(effects.expireOnSecondaryUse));
         }
 
+        // Handle Bard Barrage counter
+        if (effects.barrage) {
+            summaries.push(this.consumeBarrage(damageRoll, effects.barrage));
+        }
+
         // Consume any X ready effects that enable this ability
         for (let effect of effects.readyEffects) {
             if (this.shouldConsumeReadyEffect(damageRoll, effect)) {
                 summaries.push(this.consumeEffect(effect));
             }
         }
-        return summaries.join(", ");
+        return summaries.filter(i => i).join(", ");
     };
 
     this.consumeEffectsInList = function (effects) {
@@ -74,6 +79,27 @@ const RemoveEffects = function(customEngine) {
 
         let effectName = effect.specialType || effectData.effects[effect.type.replace("(x)", "")].name;
         return `Consumed ${(effectName.replace("(X)", effect.value))}`;
+    };
+
+    this.consumeBarrage = function(damageRoll, effect) {
+        let value = parseInt(effect.value);
+        if (isNaN(value)) {
+            this.engine().loge("Barrage needs a numerical value to properly count the number of Straight Shot uses");
+            return this.consumeEffect(effect);
+        } else if (damageRoll.title === "Straight Shot") {
+            let newValue = value - 1;
+            if (newValue <= 0) {
+                return this.consumeEffect(effect);
+            } else {
+                var attributes = {};
+                attributes[`${effect.fullId}_value`] = newValue;
+                this.engine().set(attributes);
+                return `Spent Barrage charge (${newValue}/3)`;
+            }
+        } else if (damageRoll.title === "Wide Volley") {
+            return this.consumeEffect(effect);
+        }
+        return null;
     };
 
     this.shouldConsumeReadyEffect = function(damageRoll, effect) {

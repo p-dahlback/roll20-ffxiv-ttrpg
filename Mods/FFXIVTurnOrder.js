@@ -44,8 +44,10 @@ const EffectData = function() {
         addle: { matches: ["addle"], type: "special", maskedType: "ddown", statusType: "Enfeeblement", specialType: "Addle", marker: "addle", name: "Addle", expiry: "turn", description: "Reduces the damage dealt by your abilities." },
         advantage: { matches: ["adv", "advantage"], type: "advantage", maskedType: "advantage", statusType: "Enhancement", name: "Advantage", expiry: "use", description: "Provides an advantage die that can be used once for any ability roll." },
         arms_length: { matches: ["armslength", "arm's length", "arms length", "alength"], type: "special", specialType: "Arm's Length", statusType: "Enhancement", name: "Arm's Length", expiry: "turn", duplicate: "block", description: "Ignore all movement effects until the end of this turn." },
+        armys_paeon: { matches: ["army's paeon", "armys paeon", "armyspaeon"], type: "special", specialType: "Army's Paeon", statusType: "Enhancement", name: "Army's Paeon", expiry: "sourceStart", duplicate: "replace", description: "You may reroll a single d20 that landed on a 3 or lower when making an ability check." },
         astral_fire: { matches: ["afire", "astralf", "astral fire"], type: "special", specialType: "Astral Fire", statusType: "Enhancement", name: "Astral Fire", expiry: "turn2", duplicate: "replace", description: "While under the effect of Astral Fire your fire-aspected abilities deal an additional 1d6 damage* and you do not recover MP at the end of the [Adventurer Step].\n\nAstral Fire is removed when you are granted Umbral Ice or, if the effect is not renewed, at the end of your next turn. \n\n*After attaining level 50, this damage increases to 2d6." },
         attribute: { matches: ["attr", "attribute"], type: "attribute(x)", maskedType: "attribute(x)", statusType: "Enhancement", name: "Attribute Up (X)", expiry: "turn", description: "Improves the given attribute by a set value." },
+        barrage: { matches: ["barrage"], type: "special", specialType: "Barrage", statusType: "Enhancement", name: "Barrage", expiry: "turn", duplicate: "bigger", description: "Use Straight Shot three times or Wide Volley once, ignoring the Hawk's Eye condition. If you use Wide Volley, it deals an additional 2d6 damage."  },
         barrier: { matches: ["barrier"], type: "special", specialType: "Barrier(X)", statusType: "Enhancement", name: "Barrier (X)", expiry: "ephemeral" },
         berserk: { matches: ["berserk"], type: "special", maskedType: "dps(x)", specialType: "Berserk", statusType: "Enhancement", name: "Berserk", expiry: "turn", duplicate: "block", description: "Your abilities deal an additional 2 damage until the end of this turn." },
         bio_ii: { matches: ["bio", "bio ii", "bio2", "bio 2" ], type: "special", maskedType: "dot(x)", specialType: "Bio II", statusType: "Enfeeblement", marker: "bio", name: "Bio II", expiry: "phase", duplicate: "bigger", description: "Damages the character by a given amount at the end of the [Adventurer Step]." },
@@ -93,7 +95,7 @@ const EffectData = function() {
         life_surge: { matches: ["life surge", "lsurge"], type: "special", maskedType: "drain(x)", specialType: "Life Surge", name: "Life Surge", statusType: "Enhancement", expiry: "turn", duplicate: "bigger", description: "You regain HP each time you deal damage this turn. When using abilities that affect multiple targets or deal multiple instances of damage, HP is recovered for each target damaged or each instance of damage dealt.\n\nYou also receive one advantage die on your next ability check this turn." },
         lightweight_refit: { matches: ["refit", "lrefit", "lightweight refit"], type: "special", maskedType: "augment", specialType: "Lightweight Refit", statusType: "Enhancement", name: "Lightweight Refit", expiry: "end", duplicate: "block", description: "Increases Speed by 1 during this character's first turn of an encounter." },
         lucid_dreaming: { matches: ["lucid", "ldreaming", "lucid dreaming"], type: "special", specialType: "Lucid Dreaming", statusType: "Enhancement", name: "Lucid Dreaming", expiry: "step", duplicate: "replace", description: "Recover an additional 1 MP at the end of this round's [Adventurer Step)." },
-        mages_ballad: { matches: ["mballad", "mage's ballad", "mages ballad", "mballad"], type: "special", maskedType: "dreroll", specialType: "Mage's Ballad", statusType: "Enhancement", name: "Mage's Ballad", expiry: "use", duplicate: "block", description: "While under the effect of Mage's Ballad, you may reroll a single die when determining the amount of damage dealt by an ability." },
+        mages_ballad: { matches: ["mballad", "mage's ballad", "mages ballad", "mballad"], type: "special", maskedType: "dreroll", specialType: "Mage's Ballad", statusType: "Enhancement", name: "Mage's Ballad", expiry: "sourceStart", duplicate: "block", description: "While under the effect of Mage's Ballad, you may reroll a single die when determining the amount of damage dealt by an ability." },
         magic_damper: { matches: ["damper", "mdamper", "magic damper"], type: "special", maskedType: "augment", augmentType: "ability", ability: "aetherwall", specialType: "Magic Damper", statusType: "Enhancement", name: "Magic Damper", expiry: "end", duplicate: "block", description: "Grants the Aetherwall ability." },
         major_arcana: { matches: ["marcana", "major arcana"], type: "special", maskedType: "dreroll", specialType: "Major Arcana", statusType: "Enhancement", name: "Major Arcana", expiry: "turn", duplicate: "replace", description: "While a character is under the effect of Major Arcana, they may reroll a single die of their choosing when determining the amount of damage dealt by an ability. Any die rerolled in this way cannot be rerolled again, and its result must be used.\n\nMajor Arcana is removed when its effect is resolved or at the end of the character's turn." },
         mana_conduit: { matches: ["mconduit", "mana conduit"], type: "special", maskedType: "augment", specialType: "Mana Conduit", statusType: "Enhancement", name: "Mana Conduit", expiry: "end", duplicate: "block", description: "This character may spend 5 MP immediately before making an ability check to increase its total by 1." },
@@ -131,6 +133,7 @@ const EffectData = function() {
         unstunnable: { matches: ["unstun", "unstunnable", "stunresist", "stun resistance"], type: "unstunnable", maskedType: "unstunnable", statusType: "Enhancement", name: "Stun Immunity", expiry: "phase", duplicate: "block", description: "You are immune to Stun effects for this encounter." },
         transcendent: { matches: ["trans", "transcendent"], type: "transcendent", maskedType: "transcendent", statusType: "Enhancement", name: "Transcendent", expiry: "start", duplicate: "block", description: "You are immune to damage and enfeeblements inflicted by enemy abilities, traits and encounter mechanics. Transcendent is removed at the start of the character's turn or when the character uses an ability." },
         transpose: { matches: ["transpose"], type: "special", specialType: "Transpose", name: "Transpose", expiry: "ephemeral" },
+        the_wardens_paean: { matches: ["the warden's paean", "the wardens paean", "warden's paean", "wardens paean", "wardenspaean", "wardpaean"], type: "special", specialType: "The Warden's Paean", name: "The Warden's Paean", statusType: "Enhancement", expiry: "phase", duplicate: "block", description: "Remove the next enfeeblement inflicted. The Warden's Paean is removed when this effect is resolved." },
         thrill_of_battle: { matches: ["thrill", "tbattle", "thrill of battle"], type: "special", specialType: "Thrill of Battle", statusType: "Enhancement", name: "Thrill of Battle", expiry: "ephemeral", duplicate: "allow" },
         thunder: { matches: ["thunder"], type: "special", maskedType: "dot(x)", specialType: "Thunder", statusType: "Enfeeblement", marker: "thunder", name: "Thunder", expiry: "phase", curable: true, duplicate: "bigger", description: "Damages the character by a given amount at the end of the [Adventurer Step]." },
         thunderhead_ready: { matches: ["tready", "thunderhead", "thunderhead ready"], type: "special", maskedType: "ready(x)", specialType: "Thunderhead Ready", statusType: "Enhancement", name: "Thunderhead Ready", expiry: "use", duplicate: "block", description: "Enables one use of a Lightning-aspected ability, such as Thunder or Thunder II." },
@@ -359,14 +362,14 @@ const EffectUtilities = function() {
                     case "astral fire":
                         result.astralFire = effect;
                         break;
+                    case "barrage":
+                        result.barrage = effect;
+                        break;
                     case "coeurl form":
                     case "opo-opo form":
                     case "raptor form":
                         result.monkForm = effect;
                         result.typeForAdvantage = "Physical";
-                        break;
-                    case "hawk's eye":
-                        result.hawksEye = effect;
                         break;
                     case "hidden":
                         result.abilityAdvantages.push(effect);
@@ -2386,7 +2389,6 @@ const AddEffects = function(customEngine, customRemove, customRest) {
 
     this.effectFromSpecification = function(specification) {
         let adjustedName = effectUtilities.searchableName(specification);
-        this.engine().logd("Adjusted name " + adjustedName);
         let data = effectData.effects[adjustedName];
         return {
             specification: specification,
@@ -2453,13 +2455,18 @@ const RemoveEffects = function(customEngine) {
             summaries.push(...this.consumeEffectsInList(effects.expireOnSecondaryUse));
         }
 
+        // Handle Bard Barrage counter
+        if (effects.barrage) {
+            summaries.push(this.consumeBarrage(damageRoll, effects.barrage));
+        }
+
         // Consume any X ready effects that enable this ability
         for (let effect of effects.readyEffects) {
             if (this.shouldConsumeReadyEffect(damageRoll, effect)) {
                 summaries.push(this.consumeEffect(effect));
             }
         }
-        return summaries.join(", ");
+        return summaries.filter(i => i).join(", ");
     };
 
     this.consumeEffectsInList = function (effects) {
@@ -2476,6 +2483,27 @@ const RemoveEffects = function(customEngine) {
 
         let effectName = effect.specialType || effectData.effects[effect.type.replace("(x)", "")].name;
         return `Consumed ${(effectName.replace("(X)", effect.value))}`;
+    };
+
+    this.consumeBarrage = function(damageRoll, effect) {
+        let value = parseInt(effect.value);
+        if (isNaN(value)) {
+            this.engine().loge("Barrage needs a numerical value to properly count the number of Straight Shot uses");
+            return this.consumeEffect(effect);
+        } else if (damageRoll.title === "Straight Shot") {
+            let newValue = value - 1;
+            if (newValue <= 0) {
+                return this.consumeEffect(effect);
+            } else {
+                var attributes = {};
+                attributes[`${effect.fullId}_value`] = newValue;
+                this.engine().set(attributes);
+                return `Spent Barrage charge (${newValue}/3)`;
+            }
+        } else if (damageRoll.title === "Wide Volley") {
+            return this.consumeEffect(effect);
+        }
+        return null;
     };
 
     this.shouldConsumeReadyEffect = function(damageRoll, effect) {

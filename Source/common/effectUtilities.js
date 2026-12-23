@@ -114,14 +114,14 @@ const EffectUtilities = function() {
                     case "astral fire":
                         result.astralFire = effect;
                         break;
+                    case "barrage":
+                        result.barrage = effect;
+                        break;
                     case "coeurl form":
                     case "opo-opo form":
                     case "raptor form":
                         result.monkForm = effect;
                         result.typeForAdvantage = "Physical";
-                        break;
-                    case "hawk's eye":
-                        result.hawksEye = effect;
                         break;
                     case "hidden":
                         result.abilityAdvantages.push(effect);
