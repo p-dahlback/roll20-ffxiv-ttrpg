@@ -40,7 +40,7 @@ const PerformAbility = function(customEngine) {
         state[`${abilityPath}_uses_max`] = usesMax;
 
         // Spend cost
-        let costResult = this.spendCostIfNeeded(damageRoll, state);
+        let costResult = this.spendCostIfNeeded(damageRoll, state, effects);
         if (!costResult.success) {
             this.engine().logd("Failed to spend cost");
             return costResult.summary;
@@ -70,7 +70,7 @@ const PerformAbility = function(customEngine) {
         if (effects.umbralIce && effectUtilities.isEffectOfType(damageRoll, "ice-aspect")) {
             let result = this.restore(5, "MP", state);
             state = result.state;
-            summaries.push(`${result.summary} (Umbral Ice)`);
+            summaries.push(`Restored ${result.summary} (Umbral Ice)`);
         }
 
         // Handle Summoner's auto-restore
@@ -79,7 +79,7 @@ const PerformAbility = function(customEngine) {
     };
 
     //#region Cost
-    this.spendCostIfNeeded = function(damageRoll, state) {
+    this.spendCostIfNeeded = function(damageRoll, state, effects) {
         if (!damageRoll.cost || damageRoll.cost <= 0) {
             return {
                 success: true,
@@ -87,6 +87,17 @@ const PerformAbility = function(customEngine) {
                 summary: ""
             };
         }
+
+        for (let effect of effects.costRemovers) {
+            if (effect.value === damageRoll.title) {
+                return {
+                    success: true,
+                    state: state,
+                    summary: `Cost nullified (${effect.data.name} proc)`
+                };
+            }
+        }
+
         let costTypes = damageRoll.resource.split(",").map(costType => costType.trim());
         var aggregatedResult = true;
         var summaries = [];

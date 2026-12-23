@@ -32,6 +32,7 @@ const EffectUtilities = function() {
     this.classify = function(effects) {
         var result = {
             abilityAdvantages: [],
+            costRemovers: [],
             criticalThreshold: 20,
             damageRerolls: [],
             dpsChanges: [],
@@ -64,6 +65,10 @@ const EffectUtilities = function() {
                     break;
                 case "brink":
                     result.isBrink = true;
+                    break;
+                case "costless(x)":
+                    result.costRemovers.push(effect);
+                    result.readyEffects.push(effect);
                     break;
                 case "critical(x)":
                     if (effect.value) {

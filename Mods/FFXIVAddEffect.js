@@ -80,6 +80,7 @@ const EffectData = function() {
         enmity: { matches: ["enmity"], type: "enmity(x)", maskedType: "enmity(x)", statusType: "Enfeeblement", marker: "enmity", name: "Enmity (X)", expiry: "turn", duplicate: "replace", description: "For any ability this character makes that does not target the source of the Enmity effect, a penalty of the given value is applied to the ability roll." },
         feint: { matches: ["feint"], type: "special", maskedType: "ddown", statusType: "Enfeeblement", specialType: "Feint", marker: "feint", name: "Feint", expiry: "turn", description: "Reduces the damage dealt by your abilities." },
         fight_or_flight: { matches: ["fflight", "fight or flight"], type: "special", maskedType: "advantage", specialType: "Fight or Flight", statusType: "Enhancement", name: "Fight or Flight", expiry: "turn", duplicate: "block", description: "Grants one advantage die on your next ability check this turn." },
+        firestarter: { matches: ["firestarter"], type: "special", maskedType: "costless(x)", specialType: "Firestarter", statusType: "Enhancement", name: "Firestarter", expiry: "phase", duplicate: "block", description: "The next Fire III you use this phase costs 0 MP." },
         flamecast_focus: { matches: ["fcast", "flamecast", "flamecast focus"], type: "special", maskedType: "augment", augmentType: "ability", ability: "fire", specialType: "Flamecast Focus", statusType: "Enhancement", name: "Flamecast Focus", expiry: "end", duplicate: "block", description: "Grants the Fire ability." },
         fugetsu: { matches: ["fugetsu"], type: "special", maskedType: "pdps(x)", specialType: "Fugetsu", statusType: "Enhancement", name: "Fugetsu", expiry: "phase", duplicate: "block", description: "Your primary abilities deal additional damage." },
         fuka: { matches: ["fuka"], type: "special", specialType: "Fuka", statusType: "Enhancement", name: "Fuka", expiry: "phase", duplicate: "block", description: "You may use Noto as a free action once per turn." },
@@ -280,6 +281,7 @@ const EffectUtilities = function() {
     this.classify = function(effects) {
         var result = {
             abilityAdvantages: [],
+            costRemovers: [],
             criticalThreshold: 20,
             damageRerolls: [],
             dpsChanges: [],
@@ -312,6 +314,10 @@ const EffectUtilities = function() {
                     break;
                 case "brink":
                     result.isBrink = true;
+                    break;
+                case "costless(x)":
+                    result.costRemovers.push(effect);
+                    result.readyEffects.push(effect);
                     break;
                 case "critical(x)":
                     if (effect.value) {
@@ -1098,7 +1104,7 @@ const PerformAbility = function(customEngine) {
         state[`${abilityPath}_uses_max`] = usesMax;
 
         // Spend cost
-        let costResult = this.spendCostIfNeeded(damageRoll, state);
+        let costResult = this.spendCostIfNeeded(damageRoll, state, effects);
         if (!costResult.success) {
             this.engine().logd("Failed to spend cost");
             return costResult.summary;
@@ -1137,7 +1143,7 @@ const PerformAbility = function(customEngine) {
     };
 
     //#region Cost
-    this.spendCostIfNeeded = function(damageRoll, state) {
+    this.spendCostIfNeeded = function(damageRoll, state, effects) {
         if (!damageRoll.cost || damageRoll.cost <= 0) {
             return {
                 success: true,
@@ -1145,6 +1151,17 @@ const PerformAbility = function(customEngine) {
                 summary: ""
             };
         }
+
+        for (let effect of effects.costRemovers) {
+            if (effect.value === damageRoll.title) {
+                return {
+                    success: true,
+                    state: state,
+                    summary: `Cost nullified (${effect.data.name} proc)`
+                };
+            }
+        }
+
         let costTypes = damageRoll.resource.split(",").map(costType => costType.trim());
         var aggregatedResult = true;
         var summaries = [];
@@ -1712,7 +1729,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
                 continue;
             }
 
-            attributes = specialEffectResult.attributes;
+            attributes = Object.assign(attributes, specialEffectResult.attributes);
             attributes[`repeating_effects_${initValues.id}_type`] = initValues.type;
             if (initValues.specialType) {
                 attributes[`repeating_effects_${initValues.id}_specialType`] = initValues.specialType;
@@ -2507,7 +2524,7 @@ const RemoveEffects = function(customEngine) {
     };
 
     this.shouldConsumeReadyEffect = function(damageRoll, effect) {
-        let validTypes = ["ready(x)", "enhanced(x)"];
+        let validTypes = ["ready(x)", "enhanced(x)", "costless(x)"];
         let isReadyType = validTypes.includes(effect.type) || (effect.data.maskedType && validTypes.includes(effect.data.maskedType));
         let removeOnType = effect.data.removeOnType;
         if (!isReadyType && !removeOnType) {

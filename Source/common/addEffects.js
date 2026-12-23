@@ -105,7 +105,7 @@ const AddEffects = function(customEngine, customRemove, customRest) {
                 continue;
             }
 
-            attributes = specialEffectResult.attributes;
+            attributes = Object.assign(attributes, specialEffectResult.attributes);
             attributes[`repeating_effects_${initValues.id}_type`] = initValues.type;
             if (initValues.specialType) {
                 attributes[`repeating_effects_${initValues.id}_specialType`] = initValues.specialType;
