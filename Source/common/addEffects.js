@@ -145,9 +145,10 @@ const AddEffects = function(customEngine, customRemove, customRest) {
     };
 
     this.resolveAttributes = function(id, effect, value) {
+        let maskedType = effect.data ? effect.data.maskedType : null;
         let effectName = effect.adjustedName;
         this.engine().logd("Resolving attributes " + effectName);
-        switch (effect.data.maskedType || effectName) {
+        switch (maskedType || effectName) {
             case "attribute":
             case "attribute(x)": {
                 this.engine().logd("Resolving attributes for attribute(x)");
