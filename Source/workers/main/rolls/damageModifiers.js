@@ -83,56 +83,13 @@ const DamageModifiers = function() {
             summaries.push(`Damage reroll available (${effects.damageRerolls.join(", ")})`);
         }
 
+        // Surging Tempest proc changes the values of damage dice
         if (effects.surgingTempest) {
-            var rolls = [];
-            var total = 0;
-            var appliedSurgingTempest = false;
-            for (let roll of damageRolls) {
-                if (!roll || !roll.result) {
-                    rolls.push("");
-                    continue;
-                }
-
-                let dice = roll.dice;
-                if (!dice || dice.length == 0) {
-                    total += roll.result;
-                    rolls.push(roll.result);
-                    continue;
-                }
-                let diceResult = dice.reduce(
-                    (accumulator, currentValue) => {
-                        if (currentValue == 1) {
-                            appliedSurgingTempest = true;
-                            return 2 + accumulator;
-                        }
-                        return currentValue + accumulator;
-                    },
-                    0
-                );
-                let rawAdditions = roll.expression.split("+").reduce(
-                    (accumulator, currentValue) => {
-                        let trimmed = currentValue.trim();
-                        if (trimmed.includes("d")) {
-                            return accumulator;
-                        }
-                        let value = parseInt(trimmed);
-                        if (isNaN(value)) {
-                            log(`Unexpected NaN ${trimmed} from expression ${roll.expression}`);
-                            return accumulator;
-                        }
-                        return accumulator + parseInt(trimmed);
-                    },
-                    0
-                );
-
-                let newResult = diceResult + rawAdditions;
-                total += newResult;
-                rolls.push(newResult);
-            }
-            result.rolls = rolls;
-            result.total = total;
-            if (appliedSurgingTempest) {
-                summaries.push("Surging Tempest proc");
+            let tempestResult = this.applySurgingTempest(damageRolls);
+            result.rolls = tempestResult.rolls;
+            result.total = tempestResult.total;
+            if (tempestResult.summary) {
+                summaries.push(tempestResult.summary);
             }
         } else {
             let rolls = damageRolls.map(roll => roll.result);
@@ -149,6 +106,66 @@ const DamageModifiers = function() {
     };
 
     //#region Helpers
+    this.applySurgingTempest = function(damageRolls) {
+        var rolls = [];
+        var total = 0;
+        var appliedSurgingTempest = false;
+        for (let roll of damageRolls) {
+            if (!roll || !roll.result) {
+                rolls.push("");
+                continue;
+            }
+
+            let dice = roll.dice;
+            if (!dice || dice.length == 0) {
+                total += roll.result;
+                rolls.push(roll.result);
+                continue;
+            }
+            let diceResult = dice.reduce(
+                (accumulator, currentValue) => {
+                    if (currentValue == 1) {
+                        appliedSurgingTempest = true;
+                        return 2 + accumulator;
+                    }
+                    return currentValue + accumulator;
+                },
+                0
+            );
+            let rawAdditions = roll.expression.split("+").reduce(
+                (accumulator, currentValue) => {
+                    let trimmed = currentValue.trim();
+                    if (trimmed.includes("d")) {
+                        return accumulator;
+                    }
+                    let value = parseInt(trimmed);
+                    if (isNaN(value)) {
+                        log(`Unexpected NaN ${trimmed} from expression ${roll.expression}`);
+                        return accumulator;
+                    }
+                    return accumulator + parseInt(trimmed);
+                },
+                0
+            );
+
+            let newResult = diceResult + rawAdditions;
+            total += newResult;
+            rolls.push(newResult);
+        }
+        if (appliedSurgingTempest) {
+            return {
+                rolls: rolls,
+                total: total,
+                summary: "Surging Tempest proc"
+            };
+        }
+        return {
+            rolls: rolls,
+            total: total,
+            summary: null
+        };
+    };
+
     this.applyCriticalMultiplierIfNeeded = function(damageRoll, effects) {
         // Calculate hit roll with added bonuses
         var bonusValue = 0;
