@@ -1134,7 +1134,7 @@ const PerformAbility = function(customEngine) {
         if (effects.umbralIce && effectUtilities.isEffectOfType(damageRoll, "ice-aspect")) {
             let result = this.restore(5, "MP", state);
             state = result.state;
-            summaries.push(`${result.summary} (Umbral Ice)`);
+            summaries.push(`Restored ${result.summary} (Umbral Ice)`);
         }
 
         // Handle Summoner's auto-restore
@@ -2311,6 +2311,9 @@ const AddEffects = function(customEngine, customRemove, customRest) {
 
                     // Reset MP recovery
                     attributes.mpRecoveryBlock = "off";
+                } else if (state.existingEffects.umbralIce) {
+                    // Skip Thunderhead if we already had umbral ice on
+                    break;
                 }
                 let result = this.addBySpecificationString(state, ["Thunderhead Ready"]);
                 summaries.push(result.summary);
